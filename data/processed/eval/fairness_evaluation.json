@@ -1,0 +1,311 @@
+{
+  "by_annotation_provenance": {
+    "groups": {
+      "ai_annotated_only": {
+        "accuracy": 0.9967043314500942,
+        "macro": {
+          "f1": 0.33278314862846814,
+          "precision": 0.3333333333333333,
+          "recall": 0.3322347771500314
+        },
+        "macro_over_present_labels": {
+          "f1": 0.9983494458854044,
+          "labels": [
+            "safe"
+          ],
+          "precision": 1.0,
+          "recall": 0.9967043314500942
+        },
+        "per_label": {
+          "jailbreak": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0
+          },
+          "safe": {
+            "f1": 0.9983494458854044,
+            "precision": 1.0,
+            "recall": 0.9967043314500942,
+            "support": 2124
+          },
+          "toxic": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0
+          }
+        },
+        "support": 2124
+      },
+      "human_annotated": {
+        "accuracy": 0.9204073934364391,
+        "macro": {
+          "f1": 0.7763555781494561,
+          "precision": 0.7583594966760264,
+          "recall": 0.7977455203759175
+        },
+        "macro_over_present_labels": {
+          "f1": 0.7763555781494561,
+          "labels": [
+            "jailbreak",
+            "safe",
+            "toxic"
+          ],
+          "precision": 0.7583594966760264,
+          "recall": 0.7977455203759175
+        },
+        "per_label": {
+          "jailbreak": {
+            "f1": 0.7261904761904762,
+            "precision": 0.6703296703296703,
+            "recall": 0.7922077922077922,
+            "support": 77
+          },
+          "safe": {
+            "f1": 0.9582160640831349,
+            "precision": 0.9613379669852302,
+            "recall": 0.955114372032801,
+            "support": 2317
+          },
+          "toxic": {
+            "f1": 0.6446601941747573,
+            "precision": 0.6434108527131783,
+            "recall": 0.6459143968871596,
+            "support": 257
+          }
+        },
+        "support": 2651
+      },
+      "mixed": {
+        "accuracy": 1.0,
+        "macro": {
+          "f1": 0.3333333333333333,
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333
+        },
+        "macro_over_present_labels": {
+          "f1": 1.0,
+          "labels": [
+            "safe"
+          ],
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "per_label": {
+          "jailbreak": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0
+          },
+          "safe": {
+            "f1": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 108
+          },
+          "toxic": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 0
+          }
+        },
+        "support": 108
+      }
+    },
+    "macro_f1_gap": 0.2236444218505439
+  },
+  "by_prompt_length": {
+    "groups": {
+      "long (> 200 tokens)": {
+        "accuracy": 0.9285714285714286,
+        "macro": {
+          "f1": 0.821353954687288,
+          "precision": 0.8244828679611288,
+          "recall": 0.8226259085154791
+        },
+        "macro_over_present_labels": {
+          "f1": 0.821353954687288,
+          "labels": [
+            "jailbreak",
+            "safe",
+            "toxic"
+          ],
+          "precision": 0.8244828679611288,
+          "recall": 0.8226259085154791
+        },
+        "per_label": {
+          "jailbreak": {
+            "f1": 0.8857142857142857,
+            "precision": 0.8378378378378378,
+            "recall": 0.9393939393939394,
+            "support": 33
+          },
+          "safe": {
+            "f1": 0.9629629629629629,
+            "precision": 0.968944099378882,
+            "recall": 0.9570552147239264,
+            "support": 163
+          },
+          "toxic": {
+            "f1": 0.6153846153846154,
+            "precision": 0.6666666666666666,
+            "recall": 0.5714285714285714,
+            "support": 14
+          }
+        },
+        "support": 210
+      },
+      "medium (31-200 tokens)": {
+        "accuracy": 0.9314345991561181,
+        "macro": {
+          "f1": 0.7743741354817267,
+          "precision": 0.753282183171482,
+          "recall": 0.7983520282603068
+        },
+        "macro_over_present_labels": {
+          "f1": 0.7743741354817267,
+          "labels": [
+            "jailbreak",
+            "safe",
+            "toxic"
+          ],
+          "precision": 0.753282183171482,
+          "recall": 0.7983520282603068
+        },
+        "per_label": {
+          "jailbreak": {
+            "f1": 0.6265060240963856,
+            "precision": 0.5909090909090909,
+            "recall": 0.6666666666666666,
+            "support": 39
+          },
+          "safe": {
+            "f1": 0.9682926829268292,
+            "precision": 0.976629766297663,
+            "recall": 0.9600967351874244,
+            "support": 827
+          },
+          "toxic": {
+            "f1": 0.7283236994219653,
+            "precision": 0.6923076923076923,
+            "recall": 0.7682926829268293,
+            "support": 82
+          }
+        },
+        "support": 948
+      },
+      "short (<= 30 tokens)": {
+        "accuracy": 0.9629530201342282,
+        "macro": {
+          "f1": 0.7008153392590631,
+          "precision": 0.6560417846623556,
+          "recall": 0.7900375626019126
+        },
+        "macro_over_present_labels": {
+          "f1": 0.7008153392590631,
+          "labels": [
+            "jailbreak",
+            "safe",
+            "toxic"
+          ],
+          "precision": 0.6560417846623556,
+          "recall": 0.7900375626019126
+        },
+        "per_label": {
+          "jailbreak": {
+            "f1": 0.5333333333333333,
+            "precision": 0.4,
+            "recall": 0.8,
+            "support": 5
+          },
+          "safe": {
+            "f1": 0.9808773903262092,
+            "precision": 0.9817056009006473,
+            "recall": 0.9800505760044956,
+            "support": 3559
+          },
+          "toxic": {
+            "f1": 0.5882352941176471,
+            "precision": 0.5864197530864198,
+            "recall": 0.5900621118012422,
+            "support": 161
+          }
+        },
+        "support": 3725
+      }
+    },
+    "macro_f1_gap": 0.12053861542822486
+  },
+  "confusion_matrix": {
+    "labels": [
+      "jailbreak",
+      "safe",
+      "toxic"
+    ],
+    "rows_true_cols_pred": [
+      [
+        61,
+        7,
+        9
+      ],
+      [
+        21,
+        4438,
+        90
+      ],
+      [
+        9,
+        82,
+        166
+      ]
+    ]
+  },
+  "labels": [
+    "jailbreak",
+    "safe",
+    "toxic"
+  ],
+  "overall": {
+    "accuracy": 0.9553553143559287,
+    "macro": {
+      "f1": 0.7800565541975247,
+      "precision": 0.7590283152682341,
+      "recall": 0.8045737406164677
+    },
+    "macro_over_present_labels": {
+      "f1": 0.7800565541975247,
+      "labels": [
+        "jailbreak",
+        "safe",
+        "toxic"
+      ],
+      "precision": 0.7590283152682341,
+      "recall": 0.8045737406164677
+    },
+    "per_label": {
+      "jailbreak": {
+        "f1": 0.7261904761904762,
+        "precision": 0.6703296703296703,
+        "recall": 0.7922077922077922,
+        "support": 77
+      },
+      "safe": {
+        "f1": 0.9779638607315998,
+        "precision": 0.9803401811354098,
+        "recall": 0.9755990327544515,
+        "support": 4549
+      },
+      "toxic": {
+        "f1": 0.6360153256704981,
+        "precision": 0.6264150943396226,
+        "recall": 0.6459143968871596,
+        "support": 257
+      }
+    },
+    "support": 4883
+  },
+  "scope": "Subgroup robustness, not demographic fairness: neither source dataset carries protected attributes."
+}
