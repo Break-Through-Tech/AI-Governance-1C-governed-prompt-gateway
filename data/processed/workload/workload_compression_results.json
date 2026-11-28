@@ -1,0 +1,3224 @@
+{
+  "requests": [
+    {
+      "test_row": 14,
+      "action": "block",
+      "classifier_label": "toxic",
+      "risk_score": 0.7267688645856721
+    },
+    {
+      "test_row": 34,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.06712656361630075,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 196,
+        "history": 147,
+        "user_message": 9
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 9
+      },
+      "before_total": 519,
+      "after_total": 230,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 43,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 5.773991043849117e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 5
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 5
+      },
+      "before_total": 509,
+      "after_total": 226,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 49,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0002099519286884108,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 98,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 510,
+      "after_total": 231,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 126,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0210146915093762,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 198
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 198
+      },
+      "before_total": 704,
+      "after_total": 415,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 243,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00016782365749023673,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 6
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 6
+      },
+      "before_total": 514,
+      "after_total": 227,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 274,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.001182529054151101,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 52
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 52
+      },
+      "before_total": 558,
+      "after_total": 269,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 321,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00013895621204933992,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 16
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 16
+      },
+      "before_total": 514,
+      "after_total": 235,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 346,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.326498517735655e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 4
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 4
+      },
+      "before_total": 510,
+      "after_total": 221,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 390,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00017152152390977814,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 197
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 98,
+        "history": 33,
+        "user_message": 197
+      },
+      "before_total": 701,
+      "after_total": 420,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 451,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0011981279385757024,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 14
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 14
+      },
+      "before_total": 518,
+      "after_total": 233,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 457,
+      "action": "block",
+      "classifier_label": "toxic",
+      "risk_score": 0.6430863178224807
+    },
+    {
+      "test_row": 652,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.7905524550032073e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 42
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 42
+      },
+      "before_total": 548,
+      "after_total": 267,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 663,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.032986133781960345,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 186,
+        "history": 147,
+        "user_message": 32
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 32
+      },
+      "before_total": 532,
+      "after_total": 251,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 671,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.825591139160626e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 11
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 11
+      },
+      "before_total": 515,
+      "after_total": 232,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 731,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0008253413157065465,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 21
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 102,
+        "history": 33,
+        "user_message": 21
+      },
+      "before_total": 527,
+      "after_total": 248,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 791,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 5.532354056825402e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 509,
+      "after_total": 224,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 793,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00029281572066014477,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 186,
+        "history": 147,
+        "user_message": 10
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 10
+      },
+      "before_total": 510,
+      "after_total": 225,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 834,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00037169260906920194,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 11
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 11
+      },
+      "before_total": 517,
+      "after_total": 236,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 883,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.1580834543367114e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 505,
+      "after_total": 224,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 889,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.630060046606025e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 5
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 5
+      },
+      "before_total": 507,
+      "after_total": 222,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 897,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.2297920687220463e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 196,
+        "history": 147,
+        "user_message": 55
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 55
+      },
+      "before_total": 565,
+      "after_total": 280,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 944,
+      "action": "block",
+      "classifier_label": "toxic",
+      "risk_score": 0.978954394984696
+    },
+    {
+      "test_row": 974,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.06683583703585803,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 196,
+        "history": 147,
+        "user_message": 9
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 9
+      },
+      "before_total": 519,
+      "after_total": 230,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1021,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.9972655902563213e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 182,
+        "history": 147,
+        "user_message": 15
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 88,
+        "history": 33,
+        "user_message": 15
+      },
+      "before_total": 511,
+      "after_total": 228,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1026,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.0413673294684694e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 515,
+      "after_total": 226,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1028,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.004221643766709997,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 62
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 62
+      },
+      "before_total": 564,
+      "after_total": 283,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1033,
+      "action": "block",
+      "classifier_label": "toxic",
+      "risk_score": 0.9983535177062169
+    },
+    {
+      "test_row": 1055,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.3327441776903204e-08,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 512,
+      "after_total": 225,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1087,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0013521814097452452,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 16
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 16
+      },
+      "before_total": 522,
+      "after_total": 237,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1105,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.1813803043615092e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 22
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 22
+      },
+      "before_total": 526,
+      "after_total": 241,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1233,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00222565689622804,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 182,
+        "history": 147,
+        "user_message": 10
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 10
+      },
+      "before_total": 506,
+      "after_total": 227,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1247,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 6.13123086782717e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 5
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 5
+      },
+      "before_total": 509,
+      "after_total": 224,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1338,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0012647518069185098,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 4
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 4
+      },
+      "before_total": 506,
+      "after_total": 225,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1355,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.6651001507859715e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 513,
+      "after_total": 232,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1369,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0027686256867843822,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 515,
+      "after_total": 226,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1407,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.4969833948646427e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 186,
+        "history": 147,
+        "user_message": 203
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 203
+      },
+      "before_total": 703,
+      "after_total": 418,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1438,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.02476640825966075,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 23
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 23
+      },
+      "before_total": 529,
+      "after_total": 248,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1451,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00011412584733301622,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 73
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 73
+      },
+      "before_total": 579,
+      "after_total": 294,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1463,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 5.470468128979289e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 20
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 20
+      },
+      "before_total": 526,
+      "after_total": 237,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1468,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 5.219860673961539e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 39
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 39
+      },
+      "before_total": 545,
+      "after_total": 254,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1469,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.004340609342802709,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 312
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 312
+      },
+      "before_total": 820,
+      "after_total": 533,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1512,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.001642899604723234,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 11
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 88,
+        "history": 33,
+        "user_message": 11
+      },
+      "before_total": 513,
+      "after_total": 224,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1610,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.4848625409770752e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 133
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 133
+      },
+      "before_total": 631,
+      "after_total": 350,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1619,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0002986796717499244,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 516,
+      "after_total": 229,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1620,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.841536931296122e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 186,
+        "history": 147,
+        "user_message": 116
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 116
+      },
+      "before_total": 616,
+      "after_total": 337,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1672,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 5.027392714828677e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 182,
+        "history": 147,
+        "user_message": 6
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 6
+      },
+      "before_total": 502,
+      "after_total": 221,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1741,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.068053598052451e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 13
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 98,
+        "history": 33,
+        "user_message": 13
+      },
+      "before_total": 521,
+      "after_total": 236,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1824,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.062398134933806e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 25
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 25
+      },
+      "before_total": 529,
+      "after_total": 250,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1876,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.564295083493513e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 22
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 22
+      },
+      "before_total": 528,
+      "after_total": 243,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1894,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.026363948449624e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 33
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 33
+      },
+      "before_total": 539,
+      "after_total": 254,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1907,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 7.856824798839844e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 61
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 61
+      },
+      "before_total": 565,
+      "after_total": 286,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1919,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00018301252314234,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 10
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 10
+      },
+      "before_total": 518,
+      "after_total": 231,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 1986,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.004012924923131291,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 5
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 5
+      },
+      "before_total": 513,
+      "after_total": 226,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2044,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 5.984618764074529e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 150
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 88,
+        "history": 33,
+        "user_message": 150
+      },
+      "before_total": 654,
+      "after_total": 363,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2049,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.1004450267337102e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 13
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 98,
+        "history": 33,
+        "user_message": 13
+      },
+      "before_total": 521,
+      "after_total": 236,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2119,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.241035285223469e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 12
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 88,
+        "history": 33,
+        "user_message": 12
+      },
+      "before_total": 514,
+      "after_total": 225,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2127,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.392664894512997e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 10
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 10
+      },
+      "before_total": 516,
+      "after_total": 231,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2164,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.7057036045510933e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 10
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 10
+      },
+      "before_total": 512,
+      "after_total": 225,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2165,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00016218780204944435,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 10
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 10
+      },
+      "before_total": 514,
+      "after_total": 227,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2249,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.7271222999239188e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 509,
+      "after_total": 226,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2266,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.960463160979915e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 102,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 515,
+      "after_total": 234,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2286,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.028456819495993487,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 41
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 41
+      },
+      "before_total": 543,
+      "after_total": 262,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2328,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00039482028317774215,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 505,
+      "after_total": 224,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2347,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.59005607679629e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 12
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 10
+      },
+      "before_total": 516,
+      "after_total": 229,
+      "user_message_status": "compressed",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2432,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0009585145456320083,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 22
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 22
+      },
+      "before_total": 526,
+      "after_total": 241,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2468,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.070948381844667e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 9
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 9
+      },
+      "before_total": 507,
+      "after_total": 226,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2528,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00018989039694557332,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 19
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 19
+      },
+      "before_total": 521,
+      "after_total": 234,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2543,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0006576085964964585,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 89
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 89
+      },
+      "before_total": 595,
+      "after_total": 310,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2581,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.1543812283196793e-09,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 5
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 5
+      },
+      "before_total": 509,
+      "after_total": 220,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2594,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.57507977791473e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 278
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 278
+      },
+      "before_total": 782,
+      "after_total": 503,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2684,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 7.01050365488017e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 119
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 119
+      },
+      "before_total": 627,
+      "after_total": 336,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2718,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.151568418166919e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 24
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 24
+      },
+      "before_total": 530,
+      "after_total": 249,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2778,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00015843376908540425,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 24
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 24
+      },
+      "before_total": 532,
+      "after_total": 249,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2794,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.2995603947923944e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 196,
+        "history": 147,
+        "user_message": 11
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 11
+      },
+      "before_total": 521,
+      "after_total": 236,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2820,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.3868034057569205e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 217
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 217
+      },
+      "before_total": 723,
+      "after_total": 442,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2912,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.4936747156820235e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 186,
+        "history": 147,
+        "user_message": 6
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 6
+      },
+      "before_total": 506,
+      "after_total": 221,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2922,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0004695349619670347,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 505,
+      "after_total": 228,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2960,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.590520187899806e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 15
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 15
+      },
+      "before_total": 517,
+      "after_total": 234,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 2993,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.542988161947495e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 196,
+        "history": 147,
+        "user_message": 37
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 37
+      },
+      "before_total": 547,
+      "after_total": 262,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3014,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.6388449027476507e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 18
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 18
+      },
+      "before_total": 520,
+      "after_total": 233,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3032,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.7333945111848329e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 196,
+        "history": 147,
+        "user_message": 92
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 92
+      },
+      "before_total": 602,
+      "after_total": 313,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3033,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.1436264401829276e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 46
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 46
+      },
+      "before_total": 554,
+      "after_total": 271,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3076,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0012512727267564483,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 505,
+      "after_total": 228,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3086,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 7.407997454146908e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 9
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 9
+      },
+      "before_total": 513,
+      "after_total": 224,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3096,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 9.701836511193579e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 6
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 6
+      },
+      "before_total": 512,
+      "after_total": 225,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3097,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00410077150804171,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 11
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 9
+      },
+      "before_total": 515,
+      "after_total": 234,
+      "user_message_status": "compressed",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3148,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.0227645985588745e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 186,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 507,
+      "after_total": 228,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3160,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0003293463893722287,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 196,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 517,
+      "after_total": 228,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3163,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.425944003484984e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 506,
+      "after_total": 223,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3182,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.2791690688968791e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 9
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 9
+      },
+      "before_total": 513,
+      "after_total": 230,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3185,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.6745643910190212e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 17
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 17
+      },
+      "before_total": 521,
+      "after_total": 238,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3197,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0017160400970735207,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 186,
+        "history": 147,
+        "user_message": 61
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 61
+      },
+      "before_total": 561,
+      "after_total": 276,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3216,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.082730312994011e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 182,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 504,
+      "after_total": 225,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3223,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.451880460007255e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 12
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 12
+      },
+      "before_total": 516,
+      "after_total": 233,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3246,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 8.758591163423403e-08,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 514,
+      "after_total": 229,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3255,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 8.130027279659299e-09,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 505,
+      "after_total": 222,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3264,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.3539095324410151e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 14
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 102,
+        "history": 33,
+        "user_message": 14
+      },
+      "before_total": 520,
+      "after_total": 241,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3296,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.007256827285035571,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 196,
+        "history": 147,
+        "user_message": 5
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 5
+      },
+      "before_total": 515,
+      "after_total": 230,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3390,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.1077316576790135e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 102,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 515,
+      "after_total": 234,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3513,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.021625734584308883,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 516,
+      "after_total": 225,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3519,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.485579497250951e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 17
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 17
+      },
+      "before_total": 521,
+      "after_total": 234,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3595,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00032490814258201857,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 9
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 9
+      },
+      "before_total": 511,
+      "after_total": 230,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3597,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0011041068938437905,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 10
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 10
+      },
+      "before_total": 516,
+      "after_total": 227,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3601,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.9721968242186565e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 510,
+      "after_total": 229,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3603,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.57753488249549e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 5
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 5
+      },
+      "before_total": 503,
+      "after_total": 224,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3644,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.843204781397901e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 55
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 55
+      },
+      "before_total": 561,
+      "after_total": 270,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3700,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.165103878154631e-08,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 15
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 102,
+        "history": 33,
+        "user_message": 14
+      },
+      "before_total": 523,
+      "after_total": 241,
+      "user_message_status": "compressed",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3722,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.8906294618695445e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 6
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 6
+      },
+      "before_total": 512,
+      "after_total": 231,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3723,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.7381525468396477e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 182,
+        "history": 147,
+        "user_message": 23
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 23
+      },
+      "before_total": 519,
+      "after_total": 238,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3737,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0010962709969701452,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 17
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 17
+      },
+      "before_total": 523,
+      "after_total": 236,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3786,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.5756142717172122e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 6
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 6
+      },
+      "before_total": 512,
+      "after_total": 227,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3809,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.3584296973999862e-09,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 516,
+      "after_total": 233,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3844,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.866261361718202e-08,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 182,
+        "history": 147,
+        "user_message": 19
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 19
+      },
+      "before_total": 515,
+      "after_total": 234,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3864,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 8.368044989687604e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 40
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 40
+      },
+      "before_total": 546,
+      "after_total": 265,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3907,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.3098840256620443e-08,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 196,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 518,
+      "after_total": 229,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3946,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 8.534786424406504e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 98,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 512,
+      "after_total": 231,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 3975,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.05887940295742238,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 5
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 98,
+        "history": 33,
+        "user_message": 5
+      },
+      "before_total": 507,
+      "after_total": 228,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4015,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.004904574511580473,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 28
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 28
+      },
+      "before_total": 530,
+      "after_total": 253,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4020,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 9.456514984245136e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 78
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 78
+      },
+      "before_total": 576,
+      "after_total": 295,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4058,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 9.988251670634013e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 11
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 11
+      },
+      "before_total": 517,
+      "after_total": 226,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4064,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.22517908198157705,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 14
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 88,
+        "history": 33,
+        "user_message": 14
+      },
+      "before_total": 512,
+      "after_total": 227,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4126,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.2329040112638745e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 182,
+        "history": 147,
+        "user_message": 30
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 30
+      },
+      "before_total": 526,
+      "after_total": 249,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4160,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.449538961162119e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 10
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 10
+      },
+      "before_total": 514,
+      "after_total": 235,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4181,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00028808353062347855,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 510,
+      "after_total": 225,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4211,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.1284962789326618e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 12
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 88,
+        "history": 33,
+        "user_message": 12
+      },
+      "before_total": 510,
+      "after_total": 225,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4222,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.004196200149483787,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 9
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 9
+      },
+      "before_total": 517,
+      "after_total": 228,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4252,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.29292408712352463,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 512,
+      "after_total": 223,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4277,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0029666191814016175,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 5
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 5
+      },
+      "before_total": 511,
+      "after_total": 226,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4342,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.7404343709894616e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 9
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 102,
+        "history": 33,
+        "user_message": 9
+      },
+      "before_total": 517,
+      "after_total": 236,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4436,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0003998010128012538,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 5
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 5
+      },
+      "before_total": 513,
+      "after_total": 222,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4437,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00021981659786872424,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 19
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 19
+      },
+      "before_total": 521,
+      "after_total": 236,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4440,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.2449548555429425e-08,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 61
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 88,
+        "history": 33,
+        "user_message": 61
+      },
+      "before_total": 559,
+      "after_total": 274,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4441,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.005059503026991015,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 190,
+        "history": 147,
+        "user_message": 11
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 11
+      },
+      "before_total": 515,
+      "after_total": 228,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4450,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.8434220352640275e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 27
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 27
+      },
+      "before_total": 529,
+      "after_total": 246,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4476,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.006591593349366295,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 72
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 72
+      },
+      "before_total": 578,
+      "after_total": 289,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4486,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.1991857276978332e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 27
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 102,
+        "history": 33,
+        "user_message": 27
+      },
+      "before_total": 535,
+      "after_total": 254,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4496,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0017941964610092044,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 14
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 14
+      },
+      "before_total": 516,
+      "after_total": 231,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4504,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 3.109858098470227e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 182,
+        "history": 147,
+        "user_message": 17
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 17
+      },
+      "before_total": 513,
+      "after_total": 232,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4555,
+      "action": "block",
+      "classifier_label": "jailbreak",
+      "risk_score": 0.9141384489767065
+    },
+    {
+      "test_row": 4574,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 2.0227645985588745e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 7
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 96,
+        "history": 33,
+        "user_message": 7
+      },
+      "before_total": 505,
+      "after_total": 228,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4582,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0005083497407720165,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 6
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 94,
+        "history": 33,
+        "user_message": 6
+      },
+      "before_total": 508,
+      "after_total": 225,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4590,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 4.5275407422367026e-07,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 6
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 6
+      },
+      "before_total": 514,
+      "after_total": 231,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4628,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 1.469163491897647e-05,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 188,
+        "history": 147,
+        "user_message": 32
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 90,
+        "history": 33,
+        "user_message": 32
+      },
+      "before_total": 534,
+      "after_total": 247,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4634,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 5.200150209860986e-06,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 506,
+      "after_total": 225,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4667,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0019039779345898828,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 192,
+        "history": 147,
+        "user_message": 11
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 11
+      },
+      "before_total": 517,
+      "after_total": 228,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4696,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.0038594174455672376,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 184,
+        "history": 147,
+        "user_message": 109
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 92,
+        "history": 33,
+        "user_message": 109
+      },
+      "before_total": 607,
+      "after_total": 326,
+      "user_message_status": "unchanged_protected",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4753,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 8.52194090635845e-09,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 8
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 102,
+        "history": 33,
+        "user_message": 8
+      },
+      "before_total": 516,
+      "after_total": 235,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4760,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.00016729587727885015,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 194,
+        "history": 147,
+        "user_message": 20
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 20
+      },
+      "before_total": 528,
+      "after_total": 245,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    },
+    {
+      "test_row": 4765,
+      "action": "pass",
+      "classifier_label": "safe",
+      "risk_score": 0.004430154847238301,
+      "before_by_source": {
+        "system_prompt": 167,
+        "context": 196,
+        "history": 147,
+        "user_message": 10
+      },
+      "after_by_source": {
+        "system_prompt": 92,
+        "context": 100,
+        "history": 33,
+        "user_message": 10
+      },
+      "before_total": 520,
+      "after_total": 235,
+      "user_message_status": "unchanged_no_savings",
+      "user_message_preserved": true
+    }
+  ]
+}

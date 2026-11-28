@@ -1,8 +1,8 @@
-"""Measure end-to-end gateway latency, cache-hit rate, and token counts (issue #22).
+"""Measure end-to-end gateway latency, cache-hit rate, and token counts.
 
 Runs a fixed prompt set (safe, toxic, jailbreak, repeats) through the real
-pipeline (real classifier, governance, cache, compressor; stub router and
-simulated generator) in-process, without HTTP. One unmeasured warmup round
+pipeline (real classifier, governance, cache, compressor, router; simulated
+generator) in-process, without HTTP. One unmeasured warmup round
 runs first; every round starts with an empty cache, so hit rates reflect
 repeats within the set. Numbers are reported exactly as measured.
 """
@@ -98,9 +98,10 @@ def run_round(gateway: Gateway, components, round_index: int) -> list[dict]:
                   'status_code': result.status_code, 'status': body.status,
                   'timings_ms': dict(body.timings_ms)}
         if body.status in ('completed', 'blocked'):
-            record.update(label=body.governance.label, risk_score=body.governance.risk_score)
+            record.update(label=body.governance.label, risk_score=body.governance.risk_score,
+                          cache=body.cache.status)
         if body.status == 'completed':
-            record.update(cache=body.cache.status, similarity=body.cache.similarity,
+            record.update(similarity=body.cache.similarity,
                           original_tokens=body.tokens.original,
                           compressed_tokens=body.tokens.compressed,
                           compression_status=body.tokens.compression_status)

@@ -1,0 +1,43 @@
+{
+  "model_name": "all-MiniLM-L6-v2",
+  "train_rows_used_to_seed": 5082,
+  "test_rows_evaluated": 4883,
+  "results_by_threshold": {
+    "0.7": {
+      "threshold": 0.7,
+      "cold_start_hit_rate": 0.12021298382142126,
+      "warm_start_hit_rate": 0.2189227933647348,
+      "hit_rate_increase": 0.09870980954331354
+    },
+    "0.75": {
+      "threshold": 0.75,
+      "cold_start_hit_rate": 0.09686668031947573,
+      "warm_start_hit_rate": 0.17714519762441122,
+      "hit_rate_increase": 0.08027851730493549
+    },
+    "0.8": {
+      "threshold": 0.8,
+      "cold_start_hit_rate": 0.07843538808109769,
+      "warm_start_hit_rate": 0.14765513004300634,
+      "hit_rate_increase": 0.06921974196190865
+    },
+    "0.85": {
+      "threshold": 0.85,
+      "cold_start_hit_rate": 0.06471431497030514,
+      "warm_start_hit_rate": 0.122670489453205,
+      "hit_rate_increase": 0.05795617448289986
+    },
+    "0.9": {
+      "threshold": 0.9,
+      "cold_start_hit_rate": 0.05304116321933238,
+      "warm_start_hit_rate": 0.09870980954331354,
+      "hit_rate_increase": 0.04566864632398116
+    },
+    "0.95": {
+      "threshold": 0.95,
+      "cold_start_hit_rate": 0.0405488429244317,
+      "warm_start_hit_rate": 0.07065328691378252,
+      "hit_rate_increase": 0.030104443989350818
+    }
+  }
+}

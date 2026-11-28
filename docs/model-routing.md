@@ -70,10 +70,14 @@ recommend('What is your refund policy?', risk_score=0.0, token_count=7)
 - Only passed prompts are routed. Blocked prompts never reach this stage.
 - The prompt text is accepted for the agreed interface but not inspected.
 
-PR #32 currently keeps only `tier` and `estimated_cost_usd` from the router and
-labels routing `is_stub: true`. Integrating this router there means replacing
-`StubRouter()` with `ModelRouter()` and deriving `is_stub` from the router type.
-Agreement with Manuel on the final interface is still pending.
+**Wired in.** `gateway/components.py`'s `build_components()` now plugs in
+`ModelRouter()` in place of `StubRouter()`. The gateway keeps only `tier` and
+`estimated_cost_usd` from the router's response for `RoutingInfo`; `is_stub`
+is derived from an `is_stub` key the router's own `recommend()` output may
+set (`StubRouter` sets it `True`; `ModelRouter` does not set it, so it
+defaults to `False`) -- not from the router's Python type, since the gateway
+wraps components in test spies that `isinstance` cannot see through.
+`StubRouter` remains only as a lightweight test double.
 
 ## Routing rules
 

@@ -135,6 +135,8 @@ class OutcomeTests(PipelineTestCase):
                 self.assertIsNone(result.body.response)
                 self.assertEqual((result.body.governance.label, result.body.governance.action),
                                  (label, 'block'))
+                self.assertEqual((result.body.cache.status, result.body.cache.store),
+                                 ('skipped', 'not_attempted'))
 
     def test_request_id_is_generated_when_absent(self):
         result = self.build().handle(SAFE)
@@ -168,6 +170,7 @@ class BlockedPathTests(PipelineTestCase):
         self.assertEqual(result.status_code, 403)
         self.assertEqual(self.calls, ['classify', 'governance'])
         self.assertEqual(len(cache.cache), 1)  # Nothing stored for the blocked prompt.
+        self.assertEqual(result.body.cache.status, 'skipped')
 
 
 class CacheTests(PipelineTestCase):

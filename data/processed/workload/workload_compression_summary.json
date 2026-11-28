@@ -1,0 +1,60 @@
+{
+  "simulated": true,
+  "note": "Workload, retrieval, and chat history are authored/simulated, not real production traffic. Governance decisions are real (issue #17 + #18), not the dataset label.",
+  "total_requests": 150,
+  "eligible_requests": 145,
+  "blocked_requests": 5,
+  "blocked_label_counts": {
+    "jailbreak": 1,
+    "toxic": 4
+  },
+  "by_source": {
+    "system_prompt": {
+      "before_tokens": 24215,
+      "after_tokens": 13340,
+      "reduction_percent": 44.91017964071856
+    },
+    "context": {
+      "before_tokens": 27528,
+      "after_tokens": 13752,
+      "reduction_percent": 50.04359197907585
+    },
+    "history": {
+      "before_tokens": 21315,
+      "after_tokens": 4785,
+      "reduction_percent": 77.55102040816327
+    },
+    "user_message": {
+      "before_tokens": 4474,
+      "after_tokens": 4469,
+      "reduction_percent": 0.11175681716584712
+    }
+  },
+  "eligible_before_total_tokens": 77532,
+  "eligible_after_total_tokens": 36346,
+  "tokens_saved": 41186,
+  "aggregate_reduction_percent": 53.12129185368622,
+  "mean_per_request_reduction_percent": 53.49221253360004,
+  "median_per_request_reduction_percent": 54.851485148514854,
+  "target_percent": [
+    30,
+    50
+  ],
+  "target_assessment": "above target",
+  "estimated_cost_before_usd": "0.011630",
+  "estimated_cost_after_usd": "0.005452",
+  "estimated_cost_saved_usd": "0.006178",
+  "pricing_source": "scripts/measure_token_baseline.py (issue #8): GPT-4o mini, $0.15/1M input tokens",
+  "meaning_preservation": {
+    "metric": "User message: issue #19's exact task-body lexical equivalence check. System prompt, context, and history are trimmed/swapped, never reworded, so their meaning preservation is by construction, not separately scored.",
+    "eligible_requests_checked": 145,
+    "user_message_preservation_failures": 0
+  },
+  "blocked_by_real_governance_despite_safe_label": [
+    14,
+    457,
+    944,
+    1033,
+    4555
+  ]
+}

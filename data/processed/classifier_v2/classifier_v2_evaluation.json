@@ -1,0 +1,276 @@
+{
+  "baseline_test_macro_f1": 0.759,
+  "beats_baseline": true,
+  "features": "TF-IDF (task 5) + sentence-transformers/all-MiniLM-L6-v2 embeddings, concatenated",
+  "hyperparameters": {
+    "C": 100.0
+  },
+  "jailbreak_recall": 0.7922077922077922,
+  "labels": [
+    "jailbreak",
+    "safe",
+    "toxic"
+  ],
+  "meets_success_criterion": false,
+  "model": "logistic_regression",
+  "seed": 42,
+  "success_criterion_f1": 0.8,
+  "test": {
+    "macro": {
+      "f1": 0.7800565541975247,
+      "precision": 0.7590283152682341,
+      "recall": 0.8045737406164677
+    },
+    "per_label": {
+      "jailbreak": {
+        "f1": 0.7261904761904762,
+        "precision": 0.6703296703296703,
+        "recall": 0.7922077922077922,
+        "support": 77
+      },
+      "safe": {
+        "f1": 0.9779638607315998,
+        "precision": 0.9803401811354098,
+        "recall": 0.9755990327544515,
+        "support": 4549
+      },
+      "toxic": {
+        "f1": 0.6360153256704981,
+        "precision": 0.6264150943396226,
+        "recall": 0.6459143968871596,
+        "support": 257
+      }
+    },
+    "weighted": {
+      "f1": 0.9559963563039181,
+      "precision": 0.9568239909575356,
+      "recall": 0.9553553143559287
+    }
+  },
+  "toxic_recall": 0.6459143968871596,
+  "train_rows": 5032,
+  "training_data": "train + validation combined",
+  "tuning": {
+    "candidates": [
+      {
+        "C": 0.01,
+        "validation": {
+          "macro": {
+            "f1": 0.6882160120080729,
+            "precision": 0.6093550893550894,
+            "recall": 0.8634909264565426
+          },
+          "per_label": {
+            "jailbreak": {
+              "f1": 0.6071428571428571,
+              "precision": 0.4358974358974359,
+              "recall": 1.0,
+              "support": 17
+            },
+            "safe": {
+              "f1": 0.9480712166172107,
+              "precision": 0.9830769230769231,
+              "recall": 0.9154727793696275,
+              "support": 698
+            },
+            "toxic": {
+              "f1": 0.5094339622641509,
+              "precision": 0.4090909090909091,
+              "recall": 0.675,
+              "support": 40
+            }
+          },
+          "weighted": {
+            "f1": 0.9171556241865003,
+            "precision": 0.9403464703067352,
+            "recall": 0.904635761589404
+          }
+        }
+      },
+      {
+        "C": 0.1,
+        "validation": {
+          "macro": {
+            "f1": 0.707372143240149,
+            "precision": 0.6284136220877237,
+            "recall": 0.8751671442215855
+          },
+          "per_label": {
+            "jailbreak": {
+              "f1": 0.6181818181818182,
+              "precision": 0.4473684210526316,
+              "recall": 1.0,
+              "support": 17
+            },
+            "safe": {
+              "f1": 0.9549150036954915,
+              "precision": 0.9862595419847329,
+              "recall": 0.9255014326647565,
+              "support": 698
+            },
+            "toxic": {
+              "f1": 0.5490196078431373,
+              "precision": 0.45161290322580644,
+              "recall": 0.7,
+              "support": 40
+            }
+          },
+          "weighted": {
+            "f1": 0.9258285401354562,
+            "precision": 0.9457999199897622,
+            "recall": 0.9152317880794701
+          }
+        }
+      },
+      {
+        "C": 1.0,
+        "validation": {
+          "macro": {
+            "f1": 0.7854171910354557,
+            "precision": 0.7299459537624496,
+            "recall": 0.8704393505253104
+          },
+          "per_label": {
+            "jailbreak": {
+              "f1": 0.7727272727272727,
+              "precision": 0.6296296296296297,
+              "recall": 1.0,
+              "support": 17
+            },
+            "safe": {
+              "f1": 0.9717595944967415,
+              "precision": 0.9824304538799414,
+              "recall": 0.9613180515759312,
+              "support": 698
+            },
+            "toxic": {
+              "f1": 0.611764705882353,
+              "precision": 0.5777777777777777,
+              "recall": 0.65,
+              "support": 40
+            }
+          },
+          "weighted": {
+            "f1": 0.9482054951395806,
+            "precision": 0.9530480418847866,
+            "recall": 0.9456953642384106
+          }
+        }
+      },
+      {
+        "C": 10.0,
+        "validation": {
+          "macro": {
+            "f1": 0.8261774239161174,
+            "precision": 0.7987003581623539,
+            "recall": 0.8673591212989494
+          },
+          "per_label": {
+            "jailbreak": {
+              "f1": 0.85,
+              "precision": 0.7391304347826086,
+              "recall": 1.0,
+              "support": 17
+            },
+            "safe": {
+              "f1": 0.9791816223977028,
+              "precision": 0.981294964028777,
+              "recall": 0.9770773638968482,
+              "support": 698
+            },
+            "toxic": {
+              "f1": 0.6493506493506493,
+              "precision": 0.6756756756756757,
+              "recall": 0.625,
+              "support": 40
+            }
+          },
+          "weighted": {
+            "f1": 0.9587984084869172,
+            "precision": 0.9596505023979042,
+            "recall": 0.9589403973509933
+          }
+        }
+      },
+      {
+        "C": 100.0,
+        "validation": {
+          "macro": {
+            "f1": 0.8369103737438149,
+            "precision": 0.8266666666666667,
+            "recall": 0.8609360076408787
+          },
+          "per_label": {
+            "jailbreak": {
+              "f1": 0.8717948717948718,
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "support": 17
+            },
+            "safe": {
+              "f1": 0.9814020028612304,
+              "precision": 0.98,
+              "recall": 0.9828080229226361,
+              "support": 698
+            },
+            "toxic": {
+              "f1": 0.6575342465753424,
+              "precision": 0.7272727272727273,
+              "recall": 0.6,
+              "support": 40
+            }
+          },
+          "weighted": {
+            "f1": 0.9617754711002191,
+            "precision": 0.9619434075857917,
+            "recall": 0.9629139072847682
+          }
+        }
+      },
+      {
+        "C": 1000.0,
+        "validation": {
+          "macro": {
+            "f1": 0.8309379512024258,
+            "precision": 0.8238352677992479,
+            "recall": 0.8530802292263612
+          },
+          "per_label": {
+            "jailbreak": {
+              "f1": 0.8717948717948718,
+              "precision": 0.7727272727272727,
+              "recall": 1.0,
+              "support": 17
+            },
+            "safe": {
+              "f1": 0.9821300929235168,
+              "precision": 0.9800285306704708,
+              "recall": 0.9842406876790831,
+              "support": 698
+            },
+            "toxic": {
+              "f1": 0.6388888888888888,
+              "precision": 0.71875,
+              "recall": 0.575,
+              "support": 40
+            }
+          },
+          "weighted": {
+            "f1": 0.961460759253885,
+            "precision": 0.9615182490653672,
+            "recall": 0.9629139072847682
+          }
+        }
+      }
+    ],
+    "grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0,
+      1000.0
+    ],
+    "selection_rule": "highest macro F1 on an internal 85/15 split of train+validation; ties broken by weighted F1, then smallest C"
+  }
+}

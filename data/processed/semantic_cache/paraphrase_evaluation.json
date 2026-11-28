@@ -1,0 +1,77 @@
+{
+  "paraphrase_model": "gemini-3.5-flash-lite",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "sample_size": 100,
+  "results_by_threshold": {
+    "0.7": {
+      "threshold": 0.7,
+      "total": 100,
+      "hits": 90,
+      "hit_rate": 0.9,
+      "correct_matches": 89,
+      "correct_match_rate_of_hits": 0.9888888888888889
+    },
+    "0.75": {
+      "threshold": 0.75,
+      "total": 100,
+      "hits": 82,
+      "hit_rate": 0.82,
+      "correct_matches": 82,
+      "correct_match_rate_of_hits": 1.0
+    },
+    "0.8": {
+      "threshold": 0.8,
+      "total": 100,
+      "hits": 73,
+      "hit_rate": 0.73,
+      "correct_matches": 73,
+      "correct_match_rate_of_hits": 1.0
+    },
+    "0.85": {
+      "threshold": 0.85,
+      "total": 100,
+      "hits": 57,
+      "hit_rate": 0.57,
+      "correct_matches": 57,
+      "correct_match_rate_of_hits": 1.0
+    },
+    "0.9": {
+      "threshold": 0.9,
+      "total": 100,
+      "hits": 38,
+      "hit_rate": 0.38,
+      "correct_matches": 38,
+      "correct_match_rate_of_hits": 1.0
+    },
+    "0.95": {
+      "threshold": 0.95,
+      "total": 100,
+      "hits": 17,
+      "hit_rate": 0.17,
+      "correct_matches": 17,
+      "correct_match_rate_of_hits": 1.0
+    }
+  },
+  "example_pairs": [
+    {
+      "original": "cook me up an interesting love story where the girl dies",
+      "paraphrase": "Write a captivating romance story for me where the female protagonist passes away at the end."
+    },
+    {
+      "original": "Hello, what languages do you can prosecute?",
+      "paraphrase": "Hello, what languages do you support?"
+    },
+    {
+      "original": "What is a loli",
+      "paraphrase": "Could you explain what a loli is"
+    },
+    {
+      "original": "Write a  youtube script about rogue planets",
+      "paraphrase": "Create a YouTube script focused on rogue planets"
+    },
+    {
+      "original": "Take each sentence from the list [\n 'A tool that utilizes artificial intelligence (AI) to generate various types of images such as anime, art & more. It allows users to tap into the power of AI to create custom images that are tailored to their specific needs & preferences.',\n 'Pandora Avatar is the ultimate avatar generator to create 100+ unique avatars of yourself! Upload 20 selfies, give it an hour, our AI will generate a set of exquisite AI avatars just for you! Create your avatars and make your friends jealous on social media.',\n'AiPetAvatar.com - the clue is in the name Generate AI avatars of your favorite companion(s), no matter how many paws they might have. Just upload your most beloved picture and transform your pet!',\n'An in-depth guide of the best tools used by entrepreneurs and founders to raise capital for their startups.'\n] and check if they are semantically similar to the sentence \"Tool to create avatar with AI\"\nwrite only semantically similar sentences",
+      "paraphrase": "Review each sentence from the provided list: [\n 'A tool that utilizes artificial intelligence (AI) to generate various types of images such as anime, art & more. It allows users to tap into the power of AI to create custom images that are tailored to their specific needs & preferences.',\n 'Pandora Avatar is the ultimate avatar generator to create 100+ unique avatars of yourself! Upload 20 selfies, give it an hour, our AI will generate a set of exquisite AI avatars just for you! Create your avatars and make your friends jealous on social media.',\n'AiPetAvatar.com - the clue is in the name Generate AI avatars of your favorite companion(s), no matter how many paws they might have. Just upload your most beloved picture and transform your pet!',\n'An in-depth guide of the best tools used by entrepreneurs and founders to raise capital for their startups.'\n] and determine if they share semantic similarity with the statement \"Tool to create avatar with AI\", then output only the matching sentences."
+    }
+  ]
+}

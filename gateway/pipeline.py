@@ -1,6 +1,5 @@
 """Gateway orchestrator: plain Python, no web framework, testable on its own.
 
-Order (issue #29 supersedes #22's original text):
 classify -> governance (logged) -> block: stop
                                 -> pass: cache lookup -> hit: cached response
                                                       -> miss: compress -> route -> generate -> store
@@ -91,7 +90,9 @@ class Gateway:
             return GatewayResult(403, BlockedResponse(
                 request_id=request_id, policy_version=policy_version,
                 message=decision.get('message', 'Request blocked by the prompt safety policy.'),
-                governance=governance, timings_ms=timings))
+                governance=governance,
+                cache=CacheInfo(status='skipped', similarity=None, store='not_attempted'),
+                timings_ms=timings))
         # GovernanceInfo only admits pass or block, so everything below is a pass.
 
         lookup = self._lookup(prompt, request_id, timings)
@@ -107,10 +108,12 @@ class Gateway:
 
         downstream, tokens = self._compress(prompt, governance.action, request_id, timings)
         token_count = tokens.original if tokens.compressed is None else tokens.compressed
-        routing = self._stage('route', timings, request_id, lambda: RoutingInfo(**{
-            k: v for k, v in c.router.recommend(
-                downstream, governance.risk_score, token_count).items()
-            if k in ('tier', 'estimated_cost_usd')}))
+        def _route():
+            recommendation = c.router.recommend(downstream, governance.risk_score, token_count)
+            return RoutingInfo(tier=recommendation['tier'],
+                               estimated_cost_usd=recommendation['estimated_cost_usd'],
+                               is_stub=bool(recommendation.get('is_stub', False)))
+        routing = self._stage('route', timings, request_id, _route)
         response = self._stage('generate', timings, request_id,
                                lambda: c.generator.generate(downstream, routing.tier))
         store = self._store(prompt, response, request_id, timings)

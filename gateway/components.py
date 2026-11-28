@@ -1,7 +1,7 @@
 """Stage interfaces, adapters around teammates' modules, and placeholder stubs.
 
-Each stage is a Protocol so #18 (classifier) and #21 (router) owners can drop
-in a replacement without touching the pipeline. Adapters only wrap existing
+Each stage is a Protocol so the classifier and router owners can drop in a
+replacement without touching the pipeline. Adapters only wrap existing
 modules; they do not change their behavior.
 """
 from __future__ import annotations
@@ -18,6 +18,7 @@ from typing import Protocol
 from scripts.compress_prompts import CompressionResult, compress_prompt
 from scripts.governance import apply_governance
 from scripts.measure_token_baseline import RATE, ROOT, count_tokens
+from scripts.route_model import ModelRouter
 
 logger = logging.getLogger('gateway')
 
@@ -68,7 +69,7 @@ class Generator(Protocol):
 # Adapters around existing modules ---------------------------------------------
 
 class V2Classifier:
-    """v2 Logistic Regression (#18) via scripts.classify_prompt.classify.
+    """v2 Logistic Regression via scripts.classify_prompt.classify.
 
     classify_prompt loads its artifacts from its own fixed MODEL_PATH and
     VECTORIZER_PATH, so the gateway checks those paths instead of taking its own.
@@ -120,14 +121,14 @@ class SemanticCacheAdapter:
 
 
 class PromptCompressor:
-    """scripts.compress_prompts.compress_prompt (#19)."""
+    """scripts.compress_prompts.compress_prompt."""
 
     def compress(self, prompt: str, action: str) -> CompressionResult:
         return compress_prompt(prompt, action)
 
 
 class TiktokenCounter:
-    """The #8 token counter (tiktoken o200k_base)."""
+    """The token counter (tiktoken o200k_base)."""
 
     def count(self, text: str) -> int:
         return count_tokens(text)
@@ -136,19 +137,21 @@ class TiktokenCounter:
 # Placeholders -----------------------------------------------------------------
 
 class StubRouter:
-    """PLACEHOLDER for #21. Always picks the #8 reference model; no routing logic.
+    """Superseded by ModelRouter, now the real router build_components() wires
+    in. Kept only as a lightweight test double (no thresholds/tiers to configure).
+    Always picks the reference model; no routing logic.
 
-    Cost is input tokens only, at the #8 reference price. risk_score is
-    P(toxic) + P(jailbreak) from the v2 classifier (#18), a probability in
+    Cost is input tokens only, at the reference price. risk_score is
+    P(toxic) + P(jailbreak) from the v2 classifier, a probability in
     [0, 1]; it is accepted to fix the interface but ignored by this stub.
     """
     TIER = 'reference'
 
     def recommend(self, prompt: str, risk_score: float, token_count: int | None) -> dict:
         if token_count is None:
-            return {'tier': self.TIER, 'estimated_cost_usd': None}
+            return {'tier': self.TIER, 'estimated_cost_usd': None, 'is_stub': True}
         cost = Decimal(token_count) * RATE / Decimal(1_000_000)
-        return {'tier': self.TIER, 'estimated_cost_usd': float(cost)}
+        return {'tier': self.TIER, 'estimated_cost_usd': float(cost), 'is_stub': True}
 
 
 class SimulatedGenerator:
@@ -194,7 +197,7 @@ class GatewayComponents:
         status = {'classifier': 'ok' if self.classifier is not None else 'unavailable',
                   'governance': 'ok', 'cache': 'ok' if self.cache is not None else 'unavailable',
                   'compressor': 'ok', 'token_counter': 'ok',
-                  'router': 'stub (#21)' if isinstance(self.router, StubRouter) else 'ok',
+                  'router': 'stub' if isinstance(self.router, StubRouter) else 'ok',
                   'generator': ('simulated' if isinstance(self.generator, SimulatedGenerator)
                                 else 'ok')}
         return {**status, **self.problems}
@@ -241,4 +244,4 @@ def build_components(config: GatewayConfig) -> GatewayComponents:
     return GatewayComponents(
         classifier=classifier, governance=LoggedGovernance(config.log_path), cache=cache,
         compressor=PromptCompressor(), token_counter=token_counter,
-        router=StubRouter(), generator=SimulatedGenerator(), problems=problems)
+        router=ModelRouter(), generator=SimulatedGenerator(), problems=problems)

@@ -6,17 +6,16 @@ Break Through Tech AI Studio · Fall 2026 · AI Governance 1C
 
 ### 👥 **Team Members**
 
-These responsibilities reflect September assignments, not completed contributions.
+These reflect actual contributions, per the repository's commit history.
 
-| Name | Planned responsibility |
+| Name | Contribution |
 |------|------------------------|
 | Umar Faheem | Dataset loading, exploratory data analysis (EDA), and data cleanup |
-| Prince Osei Boakye | Risk categories and governance rules; SinhSinh An is stepping in as substitute |
-| SinhSinh An | Risk categories and governance rules as substitute; token usage and cost baseline |
-| Manuel Arellano | System architecture and end-to-end data flow |
-| Francesco Febbo | Dataset splitting and text vectorization |
-| Angelina Kovalchuk | Baseline classifier development |
-| Barsat Khadka | Model evaluation |
+| SinhSinh An | Risk taxonomy and combined dataset; token usage and cost baseline; governance-gated prompt compression; midpoint evaluation report |
+| Manuel Arellano | System architecture; gateway integration (schemas, pipeline orchestrator, FastAPI app, tests, benchmark) |
+| Francesco Febbo | Dataset splitting and TF-IDF vectorization; governance decisions and audit logging; model-tier routing and cost comparison |
+| Angelina Kovalchuk | Baseline classifier development and v2 classifier (TF-IDF + sentence embeddings); semantic cache (FAISS); safety gating and evaluation extensions |
+| Barsat Khadka | Baseline model evaluation on the held-out test set |
 
 ---
 
@@ -25,7 +24,7 @@ These responsibilities reflect September assignments, not completed contribution
 - The project aims to build middleware that screens prompt intent and risk before LLM execution, blocks or redirects unsafe requests, and optimizes eligible prompts.
 - The planned workflow includes semantic caching, LLM-tier recommendations, a dashboard, and auditable decision logs.
 - Success targets are at least 80% F1 for prompt-risk classification and 30–50% input-token reduction for eligible prompts, alongside measured cache-hit rate and simulated cost savings. These are targets, not achieved results.
-- Achieved model and gateway performance: To be determined
+- Achieved model and gateway performance: see [Results & Key Findings](#-results--key-findings) below.
 
 ---
 
@@ -52,7 +51,7 @@ These responsibilities reflect September assignments, not completed contribution
    python -m pip install -r requirements.txt
    ```
 
-4. Environment configuration: optional gateway settings are listed under [Running the gateway](#-running-the-gateway-issue-22).
+4. Environment configuration: optional gateway settings are listed under [Running the gateway](#-running-the-gateway).
 
 5. Prepare the train/validation/test splits and TF-IDF features from
    `data/train_clean.csv` and `data/test_clean.csv`:
@@ -65,16 +64,16 @@ These responsibilities reflect September assignments, not completed contribution
 
 ---
 
-## 🚪 **Running the gateway (issue #22)**
+## 🚪 **Running the gateway**
 
 The gateway wires the existing components into one pipeline behind a FastAPI app:
 
 ```
-classify (v2, #18) → governance + JSONL audit log (#17) → block: 403, stop
-                                                        → pass: cache lookup (#20, #29)
-                                                                 → hit: cached response
-                                                                 → miss: compress (#19) → route (stub, #21)
-                                                                         → generate (simulated) → cache store
+classify (v2) → governance + JSONL audit log → block: 403, stop
+                                             → pass: cache lookup
+                                                      → hit: cached response
+                                                      → miss: compress → route
+                                                              → generate (simulated) → cache store
 ```
 
 Blocked prompts never reach the cache, compression, routing, or generation.
@@ -116,8 +115,9 @@ curl -s -X POST localhost:8000/v1/prompt -H 'content-type: application/json' \
 
 The response includes `governance`, `cache` (`hit`/`miss`, `similarity`, `store`),
 `tokens` (`original`, `compressed`, `compression_status`), `routing`
-(`tier`, `estimated_cost_usd`, `is_stub: true`), and `timings_ms` per stage. On a
-cache hit, `routing` and `tokens.compressed` are `null` because no model is selected or called.
+(`tier`, `estimated_cost_usd`, `is_stub: false` with the real router), and
+`timings_ms` per stage. On a cache hit, `routing` and `tokens.compressed` are
+`null` because no model is selected or called.
 
 Blocked request (403):
 
@@ -127,8 +127,9 @@ curl -s -X POST localhost:8000/v1/prompt -H 'content-type: application/json' \
 ```
 
 A blocked response contains only `status`, `request_id`, `policy_version`,
-`response: null`, `message`, `governance`, and `timings_ms`; the response types
-forbid cache, token, and routing fields. Invalid requests (empty or
+`response: null`, `message`, `governance`, `cache` (always `status: skipped`),
+and `timings_ms`; the response types forbid token and routing
+fields, since those stages never ran. Invalid requests (empty or
 whitespace-only prompt, prompt too long, unknown fields, malformed `request_id`) return 422.
 
 | Variable | Default | Purpose |
@@ -139,7 +140,7 @@ whitespace-only prompt, prompt too long, unknown fields, malformed `request_id`)
 
 Classifier artifact paths are fixed by `scripts/classify_prompt.py` and are not configurable here.
 
-### Stage interfaces (for #18 and #21 owners)
+### Stage interfaces (for classifier and router owners)
 
 Each stage is a `Protocol` in [`gateway/components.py`](gateway/components.py).
 Any object with the matching method can replace a component in `GatewayComponents`;
@@ -147,16 +148,19 @@ the pipeline does not change.
 
 | Stage | Method | Returns | Failure rule |
 |---|---|---|---|
-| Classifier (#18) | `classify(prompt)` | `{label, risk_score, score_type}`; label exactly `safe`, `toxic`, or `jailbreak` | Closed (503) |
-| Governance (#17) | `decide(classification, request_id)` | `apply_governance` decision; raises if it cannot be logged | Closed (503) |
-| Cache (#20) | `lookup(prompt)`, `store(prompt, response)` | Object with `hit`, `response`, `similarity` | Open (miss / `store: failed`) |
-| Compressor (#19) | `compress(prompt, action)` | `CompressionResult` | Open (original prompt, `compression_status: failed`) |
-| Token counter (#8) | `count(text)` | `int` | Open (`null`) |
-| Router (#21) | `recommend(prompt, risk_score, token_count)` | `{tier, estimated_cost_usd}`; `risk_score` is P(toxic) + P(jailbreak) in [0, 1]; `token_count` may be `None` | Closed (503) |
+| Classifier | `classify(prompt)` | `{label, risk_score, score_type}`; label exactly `safe`, `toxic`, or `jailbreak` | Closed (503) |
+| Governance | `decide(classification, request_id)` | `apply_governance` decision; raises if it cannot be logged | Closed (503) |
+| Cache | `lookup(prompt)`, `store(prompt, response)` | Object with `hit`, `response`, `similarity` | Open (miss / `store: failed`) |
+| Compressor | `compress(prompt, action)` | `CompressionResult` | Open (original prompt, `compression_status: failed`) |
+| Token counter | `count(text)` | `int` | Open (`null`) |
+| Router | `recommend(prompt, risk_score, token_count)` | `{tier, estimated_cost_usd}`; `risk_score` is P(toxic) + P(jailbreak) in [0, 1]; `token_count` may be `None` | Closed (503) |
 | Generator | `generate(prompt, tier)` | `str` | Closed (503) |
 
-`StubRouter` always returns tier `reference` (GPT-4o mini at the #8 input price)
-and ignores `risk_score`. `SimulatedGenerator` returns a deterministic placeholder; no LLM is called.
+`ModelRouter` ([docs/model-routing.md](docs/model-routing.md)) picks
+`small`/`medium`/`large` by risk score and post-compression token count;
+`StubRouter` (always tier `reference`, ignores `risk_score`) remains only as a
+lightweight test double. `SimulatedGenerator` returns a deterministic
+placeholder; no LLM is called.
 
 ### Tests and benchmark
 
@@ -194,8 +198,9 @@ machine and run; take numbers from that file rather than this README.
   generation running again, to any similar prompt the classifier passes. Because
   entries carry no policy or model version, entries stored before a retrain or
   policy change cannot be purged selectively; only a full cache wipe removes them.
-- **Routing is a stub and generation is simulated.** Tier choices, cost estimates,
-  and responses are placeholders until #21 and a real model call exist.
+- **Generation is simulated.** No LLM is called; responses are a deterministic
+  placeholder. Routing is real: tier and cost estimates come from
+  `ModelRouter`, not a placeholder.
 - **Single-writer audit log.** It has no rotation, locking across processes, or
   tamper resistance (see [governance policy](docs/governance-policy.md)).
 
@@ -209,7 +214,6 @@ The planned gateway classifies a query's intent and risk, blocks or redirects un
 
 This is a student prototype project; an integrated gateway has not yet been delivered. The [challenge overview](Challenge-Project-Overview.md) defines the scope and success criteria.
 
-Host company: To be determined
 
 ---
 
@@ -226,8 +230,8 @@ Initial EDA work is recorded in the separate notebook branch linked above. Septe
 
 The proposed Safe/Toxic/Jailbreak taxonomy is still being reconciled with the source annotations. Harmful behavior is not automatically a jailbreak attempt, and the judge-comparison file is not interchangeable with the behavior tables. Source evaluation boundaries must be preserved when finalizing the training and evaluation data.
 
-- Final preprocessing and label mapping: To be determined
-- Validated EDA findings and visualizations: To be determined
+- Final preprocessing and label mapping: Safe / Toxic / Jailbreak / Harmful / Unknown, mapped from the source Toxic Chat and JBB annotations; see [risk taxonomy](docs/risk-taxonomy.md) for the exact mapping rules and edge cases.
+- Validated EDA findings: 10,665 combined rows, label counts Safe 9,519 / Toxic 542 / Jailbreak 204 / Harmful 100 / Unknown 300 (heavy class imbalance toward `Safe`); 398 exact duplicate rows and 439 normalized near-duplicate groups found (see [`risk_dataset_report.json`](data/risk_dataset_report.json)). Visualizations exist only as inline notebook cell output, not as saved figures.
 
 ---
 
@@ -235,14 +239,14 @@ The proposed Safe/Toxic/Jailbreak taxonomy is still being reconciled with the so
 
 The September baseline plan is to vectorize prompt text with TF-IDF and compare candidate classifiers: K-nearest neighbors, logistic regression, support vector machines, and Naive Bayes. Evaluation will report accuracy, precision, recall, and F1.
 
-- Selected model and hyperparameters: To be determined
+- Selected model and hyperparameters: v2 uses Logistic Regression on combined TF-IDF + sentence-embedding features, `C=100.0`; see [classifier v2](docs/classifier-v2.md) for the full comparison against two rejected feature approaches.
 - Baseline split: 4,278 training rows, 754 validation rows, and all 4,883 cleaned test rows; see [split details](docs/split-and-vectorize.md).
-- Trained baseline and performance: To be determined
+- Trained baseline and performance: official baseline is untuned SVM, test macro F1 **0.759** (target not met); see [baseline evaluation](docs/baseline_eval.md) for the full candidate comparison. v2 (above) improves this to macro F1 0.780 — still short of the 80% target, documented plainly in [classifier v2](docs/classifier-v2.md#limitations).
 - Tokenizer and cost-estimation model: `tiktoken` / `o200k_base` with GPT-4o mini; see [token baseline](docs/token-baseline.md).
-- Governance: [label policy, audit log, and runnable stub example](docs/governance-policy.md). Safe passes; toxic and jailbreak block. The blocked-response interface is proposed for Manuel's review.
+- Governance: [label policy, audit log, and runnable stub example](docs/governance-policy.md). Safe passes; toxic and jailbreak block. The blocked-response interface is built and in use by the gateway (`gateway/schemas.py`'s `BlockedResponse`).
 - Prompt compression: [implementation, simulated results, and governance handoff](docs/prompt-compression.md). The conservative baseline saves 0.20% of eligible input tokens under simulated governance; the governance module now supplies runtime actions, while a real-governance batch evaluation remains pending.
 - Model routing: [rules, pricing, and test-set results](docs/model-routing.md). Passed prompts are routed to three reference tiers by risk score and token count; on the test set this lowers estimated input cost by 60.45% versus always using the largest tier. Quality of the smaller tiers was not measured.
-- Final implementation stack: To be determined
+- Final implementation stack: FastAPI + uvicorn (gateway API), scikit-learn (classifier), sentence-transformers (embeddings), FAISS (semantic cache), tiktoken (token counting), Pydantic (schemas); see [requirements.txt](requirements.txt).
 
 The planned gateway extends this baseline with governance rules, prompt optimization, semantic caching, and model-tier recommendations.
 
@@ -250,18 +254,26 @@ The planned gateway extends this baseline with governance rules, prompt optimiza
 
 ## 📈 **Results & Key Findings**
 
-See the [midpoint evaluation report](docs/midpoint-evaluation.md) for the evidence, comparisons, limitations, and remaining measurements. The figures below are component results; the integrated gateway benchmark remains pending #22.
+The [midpoint evaluation report](docs/midpoint-evaluation.md) is a historical
+snapshot from an earlier point in the project (it still describes the gateway
+as using a stub router and the old SVM classifier, both superseded since). For
+current numbers, see [docs/prompt-compression.md](docs/prompt-compression.md),
+[docs/semantic-cache.md](docs/semantic-cache.md), and
+[docs/model-routing.md](docs/model-routing.md) — the table below reflects those.
+Every figure is backed by a committed evaluation file under `data/processed/`
+(linked per row), so the numbers can be checked directly without rerunning
+the pipeline.
 
 | Measure | Project target or evaluation plan | Available result |
 |---------|-----------------------------------|------------------|
-| Prompt-risk classification | At least 80% macro F1 | Documented baseline 75.9%; v2 78.0%, pending independent confirmation |
-| Input-token reduction | 30-50% for eligible prompts | 0.2004% aggregate under simulated governance; mean 0.5841%, median 0% |
-| Semantic cache effectiveness | Measure cache-hit rate | 6.5% at threshold 0.85 in an ungated historical replay |
-| Cost efficiency | Estimate savings | $0.00004695 input-only compression savings per replay at the recorded reference rate |
-| Full gateway latency | Measure mean, median, and p95 | Pending #22; cache lookup timing is reported separately |
+| Prompt-risk classification | At least 80% macro F1 | Documented baseline 75.9%; v2 78.0% (TF-IDF + sentence embeddings, Logistic Regression) — [`classifier_v2_evaluation.json`](data/processed/classifier_v2/classifier_v2_evaluation.json) |
+| Input-token reduction | 30-50% for eligible prompts | **53.12%**, above target, on a simulated realistic customer-service workload (system prompt + retrieved context + chat history + user message). The user message alone saves under 1%; most savings come from trimming the system prompt, context, and especially chat history (77.55%) — [`workload_compression_summary.json`](data/processed/workload/workload_compression_summary.json) |
+| Semantic cache effectiveness | Measure cache-hit rate | 9.6% at threshold 0.85 over combined train+test data (9,965 rows, real streaming simulation) — [`semantic_cache_evaluation.json`](data/processed/semantic_cache/semantic_cache_evaluation.json); 57% on 100 genuine AI-paraphrased prompts — [`paraphrase_evaluation.json`](data/processed/semantic_cache/paraphrase_evaluation.json); pre-seeding the cache with known Q&A pairs ("warm start") nearly doubles the rate to 12.3% — [`warm_start_evaluation.json`](data/processed/semantic_cache/warm_start_evaluation.json). Safety gating: blocked prompts never reach the cache (0 of 334 real toxic/jailbreak test rows ever got a cached response) — [`safety_gating_evaluation.json`](data/processed/gateway/safety_gating_evaluation.json) |
+| Cost efficiency | Estimate savings | Simulated workload: $0.0116 → $0.0055 per 145 eligible requests (a 53% cost reduction), GPT-4o mini input pricing — [`workload_compression_results.json`](data/processed/workload/workload_compression_results.json) |
+| Full gateway latency | Measure mean, median, and p95 | Full pipeline (classify → governance → cache → compress → route → generate → store) on a cache miss: p50 12.96ms, p95 19.06ms (20 rounds, fixed 16-prompt set, `scripts/benchmark_gateway.py`; results are machine- and run-specific) — [`benchmark_results.json`](data/processed/gateway/benchmark_results.json) |
 
-- Fairness evaluation findings: To be determined
-- Evaluation visualizations: To be determined
+- Fairness evaluation findings: not completed — no fairness/bias evaluation (e.g. by subgroup or dataset source) exists in this repo.
+- Evaluation visualizations: not completed — results are reported as numbers in the docs above and in JSON output files; no saved charts exist.
 
 ---
 
@@ -276,7 +288,7 @@ The confirmed milestone plan is:
 
 Current open work is tracked in the [repository issues](https://github.com/Break-Through-Tech/AI-Governance-1C-governed-prompt-gateway/issues).
 
-- Measured model limitations: To be determined
+- Measured model limitations: v2 classifier doesn't meet the 80% F1 target (0.780) and `toxic` remains its weakest class (F1 0.636); see [classifier v2 limitations](docs/classifier-v2.md#limitations). The gateway's own known limitations (classifier misses passing through, in-memory cache, single-writer audit log) are listed under [Known limitations](#known-limitations) above.
 - Additional datasets or techniques beyond the confirmed scope: To be determined
 - Changes with more time or resources: To be determined
 
@@ -284,9 +296,7 @@ Current open work is tracked in the [repository issues](https://github.com/Break
 
 ## 📝 **License**
 
-Project license: To be determined
-
-The repository does not currently specify a project license. Dataset usage terms are documented by their respective sources.
+Project license: none. The repository does not currently specify a project license. Dataset usage terms are documented by their respective sources.
 
 ---
 

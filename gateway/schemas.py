@@ -1,8 +1,9 @@
 """Request and response contract for the gateway (Pydantic v2).
 
 Completed, blocked, and error responses are separate types joined by a
-`status` discriminator. Each forbids extra fields, so a blocked response
-cannot carry cache, token, or routing metadata.
+`status` discriminator. Each forbids extra fields. A blocked response
+carries cache status `skipped` (a blocked prompt never reaches the cache),
+but never token or routing metadata, since those stages never ran either.
 """
 from __future__ import annotations
 
@@ -50,7 +51,7 @@ class GovernanceInfo(_Strict):
 
 
 class CacheInfo(_Strict):
-    status: Literal['hit', 'miss']
+    status: Literal['hit', 'miss', 'skipped']  # 'skipped': governance blocked the prompt.
     similarity: float | None
     lookup_failed: bool = False  # True when lookup raised and was treated as a miss.
     store: Literal['stored', 'failed', 'not_attempted']
@@ -65,7 +66,7 @@ class TokenInfo(_Strict):
 class RoutingInfo(_Strict):
     tier: str
     estimated_cost_usd: float | None  # None when the token count is unknown.
-    is_stub: Literal[True] = True  # Placeholder until issue #21 lands.
+    is_stub: bool  # True only when the configured router is the StubRouter placeholder.
 
 
 class CompletedResponse(_Strict):
@@ -87,6 +88,7 @@ class BlockedResponse(_Strict):
     response: None = None
     message: str
     governance: GovernanceInfo
+    cache: CacheInfo  # Always status='skipped': a blocked prompt never reaches the cache.
     timings_ms: dict[str, float]
 
 

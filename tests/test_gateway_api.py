@@ -21,7 +21,7 @@ from tests.test_gateway_pipeline import JAILBREAK, SAFE, TOXIC, FakeClassifier
 COMPLETED_KEYS = {'status', 'request_id', 'policy_version', 'response', 'governance', 'cache',
                   'tokens', 'routing', 'timings_ms'}
 BLOCKED_KEYS = {'status', 'request_id', 'policy_version', 'response', 'message', 'governance',
-                'timings_ms'}
+                'cache', 'timings_ms'}
 
 
 class DictCache:
@@ -79,7 +79,9 @@ class PromptEndpointTests(ApiTestCase):
                 self.assertIsNone(body['response'])
                 self.assertEqual(body['governance']['label'], label)
                 self.assertEqual(body['governance']['action'], 'block')
-                for field in ('cache', 'tokens', 'routing'):
+                self.assertEqual(body['cache'], {'status': 'skipped', 'similarity': None,
+                                                 'lookup_failed': False, 'store': 'not_attempted'})
+                for field in ('tokens', 'routing'):
                     self.assertNotIn(field, body)
 
     def test_repeat_is_a_cache_hit_over_http(self):
@@ -131,7 +133,7 @@ class HealthTests(ApiTestCase):
         self.assertEqual(response.status_code, 200)
         body = response.json()
         self.assertEqual(body['status'], 'ok')
-        self.assertEqual(body['components']['router'], 'stub (#21)')
+        self.assertEqual(body['components']['router'], 'stub')
         self.assertEqual(body['components']['generator'], 'simulated')
 
     def test_fail_open_problems_are_200_degraded(self):

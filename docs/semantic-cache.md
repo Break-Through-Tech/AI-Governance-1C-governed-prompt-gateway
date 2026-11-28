@@ -213,6 +213,56 @@ exact ratio, since the train/test split's prompts both come from the same
 historical snapshot rather than a real deployment's actual query
 distribution over time.
 
+## Safety gating (issue #29)
+
+The standalone `SemanticCache` class above has no concept of governance — it's
+a plain lookup/store table. Safety gating happens one layer up, in the
+gateway (`gateway/pipeline.py`), which always runs governance *before* the
+cache:
+
+```
+screen() -> allow: cache.lookup() -> hit: cached response
+                                   -> miss: compress -> route -> generate -> cache.store()
+         -> block: stop (cache is never touched)
+```
+
+A `block` decision returns immediately — before any `lookup()` or `store()`
+call — even when the blocked prompt is similar enough to something already
+cached that it *would* return a hit. This is enforced at the schema level,
+not just by the data happening to avoid that case: `gateway/schemas.py`'s
+`BlockedResponse` always carries `cache.status = 'skipped'`, and can never
+report `hit` or `miss`.
+
+**Unit test** (`tests/test_gateway_pipeline.py::test_blocked_prompt_similar_to_cached_safe_prompt_is_still_blocked`):
+constructs exactly this scenario — a toxic lookalike of an already-cached
+safe prompt, close enough it would be a cache hit — and confirms it is still
+blocked, with `cache.status == 'skipped'` and nothing newly stored.
+
+**Test-set run** (`scripts/evaluate_safety_gating.py`): populates the cache
+with 200 real sampled safe prompts, then runs the real classifier,
+governance, and cache over all 334 real toxic/jailbreak test rows (257
+toxic + 77 jailbreak).
+
+| Measure | Result |
+|---|---:|
+| Blocked rows | 245 |
+| Cached responses served to blocked prompts | **0** |
+| Blocked rows that would have hit the cache if ungated | 0 |
+| Blocked rows that touched the cache store | 0 |
+
+**PASS** — zero blocked prompts were ever served a cached response or wrote
+to the cache. Separately (not a gating failure, and not conflated with the
+result above): of the 334 toxic/jailbreak rows, the real classifier scored
+89 of them `safe`, so governance passed them through like any other safe
+request — 3 of those 89 were themselves cache hits. That's the already-documented
+"classifier misses pass through" limitation (`README.md`'s Known
+Limitations) showing up via the cache, not a failure of the safety gate,
+which only ever acts on the governance decision, never the dataset's label.
+
+Full per-row results are in `data/processed/gateway/safety_gating_evaluation.json`
+(gitignored, gateway output rather than semantic-cache output, since this is a
+gateway-level behavior, not something the standalone cache module does by itself).
+
 ## Limitations
 
 - **The duplicate-ground-truth "recall" doesn't test real paraphrase
