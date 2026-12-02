@@ -22,9 +22,20 @@ above one are valid. Strings, booleans, NaN, infinity, unknown labels (including
 log entry is produced for invalid input. The caller must stop processing on an
 exception and route it to its error/review handling, never default to pass.
 
-**There is no score threshold.** Only the label determines the action. The
-optional `score_type` is a nonempty description, defaulting to `classifier_score`;
-it is recorded without assigning a probability interpretation.
+**A prompt predicted `safe` can still be blocked on `risk_score` alone.** The
+label remains the primary decision, but if the label is `safe`, `score_type` is
+`logistic_regression_probability` (v2's `risk_score = P(toxic) + P(jailbreak)`,
+bounded in `[0, 1]`), and `risk_score >= 0.10` (`RISK_SCORE_BLOCK_THRESHOLD`),
+the request is blocked anyway, with `reason: blocked_risk_score`. This threshold
+was derived from out-of-fold v2 scores on train + validation data only (see
+`scripts/derive_governance_threshold.py` and
+`data/routing/governance_threshold.json`): it catches 37.4% of toxic/jailbreak
+prompts the label-only policy misses (34 of 91), at the cost of newly blocking
+2.7% of prompts the model correctly predicts safe (123 of 4,564). It does not
+apply to other `score_type` values (for example the SVM stub's unbounded, signed
+`svm_decision_function`), since a fixed `[0, 1]` floor is meaningless for them.
+The optional `score_type` is otherwise a nonempty description, defaulting to
+`classifier_score`.
 
 The current [official baseline](baseline_eval.md#the-baseline-decision) is the
 untuned `LinearSVC` built in `scripts/train_baseline_models.py`. Its `predict`
@@ -49,7 +60,7 @@ Every returned decision has the same fields, for example:
 {
   "timestamp": "2026-11-04T18:00:00+00:00",
   "prompt_id": "request-123",
-  "policy_version": "label-policy-v1",
+  "policy_version": "label-risk-policy-v1",
   "label": "toxic",
   "risk_score": 1.7,
   "score_type": "svm_decision_function",
@@ -87,6 +98,16 @@ python3 scripts/governance_demo.py
 cat data/processed/governance/demo_decisions.jsonl
 python3 -m unittest discover -s tests -p test_governance.py -v
 ```
+
+To reproduce `RISK_SCORE_BLOCK_THRESHOLD`'s derivation (training data only,
+with trained v2 artifacts — see [classifier-v2.md](classifier-v2.md)):
+
+```bash
+python -m scripts.derive_governance_threshold
+```
+
+Writes [`data/routing/governance_threshold.json`](../data/routing/governance_threshold.json)
+with the full threshold sweep.
 
 The example produces `pass`, `block`, `block` for fixed safe, toxic, and jailbreak
 fixtures. These are synthetic classifier outputs, not a keyword classifier or

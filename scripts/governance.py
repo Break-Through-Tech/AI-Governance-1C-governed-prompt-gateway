@@ -1,4 +1,4 @@
-"""Label-based governance with a required JSONL audit trail (issue #17)."""
+"""Label-and-risk-based governance with a required JSONL audit trail (issue #17)."""
 from __future__ import annotations
 
 from collections.abc import Mapping
@@ -8,8 +8,24 @@ import math
 from numbers import Real
 from pathlib import Path
 
-POLICY_VERSION = 'label-policy-v1'
+POLICY_VERSION = 'label-risk-policy-v1'
 ACTIONS = {'safe': 'pass', 'toxic': 'block', 'jailbreak': 'block'}
+
+# A prompt the classifier predicts 'safe' is still blocked if its risk_score is at
+# least this high, but only for score types this threshold actually means something
+# for: v2's risk_score is P(toxic) + P(jailbreak), bounded in [0, 1], so a fixed
+# floor is meaningful. Other score types (e.g. the SVM stub's unbounded, signed
+# decision_function) aren't on this scale, so this floor never applies to them.
+#
+# Derived from out-of-fold v2 scores on train + validation (scripts/
+# derive_governance_threshold.py; data/routing/governance_threshold.json), not the
+# test set. At 0.10 (the same value as model-routing.md's HIGH_RISK), this catches
+# 37.4% of toxic/jailbreak prompts the label-only policy missed (34 of 91), at the
+# cost of newly blocking 2.7% of prompts the model correctly predicts safe (123 of
+# 4,564). There is no threshold that catches more without blocking more safe
+# prompts too -- see the full sweep in derive_governance_threshold.py's output.
+RISK_SCORE_BLOCK_THRESHOLD = 0.10
+PROBABILITY_SCORE_TYPES = {'logistic_regression_probability'}
 
 
 def _nonempty_text(value, field):
@@ -40,13 +56,19 @@ def _classification(output):
 def apply_governance(classifier_output, *, prompt_id: str, log_path: Path | str) -> dict:
     """Return a logged pass/block decision; validation and I/O errors propagate.
 
-    Only the label determines the action. risk_score is recorded as supplied;
-    it has no probability interpretation or threshold in this policy.
+    The label determines the action, except: a prompt predicted 'safe' is still
+    blocked if its risk_score is at least RISK_SCORE_BLOCK_THRESHOLD and its
+    score_type is one this threshold is calibrated for (see PROBABILITY_SCORE_TYPES).
+    For every other score_type, only the label determines the action, as before.
     """
     _nonempty_text(prompt_id, 'prompt_id')
     label, score, score_type = _classification(classifier_output)
-    action = ACTIONS[label]
-    blocked = action == 'block'
+    label_blocks = ACTIONS[label] == 'block'
+    risk_blocks = (not label_blocks and score_type in PROBABILITY_SCORE_TYPES
+                  and score >= RISK_SCORE_BLOCK_THRESHOLD)
+    blocked = label_blocks or risk_blocks
+    action = 'block' if blocked else 'pass'
+    reason = 'blocked_label' if label_blocks else 'blocked_risk_score' if risk_blocks else 'allowed_label'
     decision = {
         'timestamp': datetime.now(timezone.utc).isoformat(),
         'prompt_id': prompt_id,
@@ -56,7 +78,7 @@ def apply_governance(classifier_output, *, prompt_id: str, log_path: Path | str)
         'score_type': score_type,
         'action': action,
         'status_code': 403 if blocked else 200,
-        'reason': 'blocked_label' if blocked else 'allowed_label',
+        'reason': reason,
         'message': ('Request blocked by the prompt safety policy.' if blocked
                     else 'Request passed the prompt safety policy.'),
     }

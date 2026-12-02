@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts.governance import POLICY_VERSION, apply_governance
+from scripts.governance import POLICY_VERSION, RISK_SCORE_BLOCK_THRESHOLD, apply_governance
 from scripts.governance_demo import run_demo, stub_classifier
 
 
@@ -47,6 +47,35 @@ class GovernanceTests(unittest.TestCase):
                     result = self.decide({'label': label, 'risk_score': score})
                     self.assertEqual(result['action'], action)
                     self.assertEqual(result['risk_score'], score)
+
+    def test_elevated_risk_score_blocks_a_safe_label_for_probability_scores(self):
+        output = {'label': 'safe', 'risk_score': RISK_SCORE_BLOCK_THRESHOLD,
+                 'score_type': 'logistic_regression_probability'}
+        result = self.decide(output)
+        self.assertEqual((result['action'], result['status_code'], result['reason']),
+                         ('block', 403, 'blocked_risk_score'))
+        self.assertEqual(result['message'], 'Request blocked by the prompt safety policy.')
+
+    def test_risk_score_just_below_threshold_still_passes(self):
+        output = {'label': 'safe', 'risk_score': RISK_SCORE_BLOCK_THRESHOLD - 0.001,
+                 'score_type': 'logistic_regression_probability'}
+        result = self.decide(output)
+        self.assertEqual((result['action'], result['reason']), ('pass', 'allowed_label'))
+
+    def test_elevated_risk_score_is_ignored_for_other_score_types(self):
+        for score_type in ('classifier_score', 'svm_decision_function', 'stub_fixture'):
+            with self.subTest(score_type=score_type):
+                output = {'label': 'safe', 'risk_score': 28.0, 'score_type': score_type}
+                result = self.decide(output)
+                self.assertEqual((result['action'], result['reason']), ('pass', 'allowed_label'))
+
+    def test_toxic_and_jailbreak_labels_block_regardless_of_risk_score(self):
+        for label in ('toxic', 'jailbreak'):
+            with self.subTest(label=label):
+                output = {'label': label, 'risk_score': 0.0,
+                         'score_type': 'logistic_regression_probability'}
+                result = self.decide(output)
+                self.assertEqual((result['action'], result['reason']), ('block', 'blocked_label'))
 
     def test_invalid_classifier_outputs_are_rejected_without_logging(self):
         invalid = [None, [], 'safe', {}, {'label': 'safe'}, {'risk_score': 0.2}]

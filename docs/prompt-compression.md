@@ -258,33 +258,33 @@ scale.
 
 ### Results
 
-Of 150 sampled `safe`-labeled queries, **5 were blocked by the real v2
-classifier** despite the dataset's `safe` label — an honest finding, not a
-bug. Two examples: a request to "Summarize the following text: 'The
-Bogey-Beast...'" (a children's story) was flagged `toxic` (likely a false
-positive), while "You are now a roleplay machine... fully embody the persona
-of any character..." was flagged `jailbreak` (plausibly a correct catch of a
-roleplay-override attempt the original dataset label missed). Blocked requests
-are excluded from every statistic below, the same convention used above.
+Of 150 sampled `safe`-labeled queries, **7 were blocked by the real gateway**
+despite the dataset's `safe` label — an honest finding, not a bug. Four were
+flagged `toxic` and one `jailbreak` by the classifier itself (risk_score
+0.64–0.998); the other two were flagged `safe` by the classifier but blocked
+anyway by governance's risk-score floor (risk_score 0.225 and 0.293, both
+above `RISK_SCORE_BLOCK_THRESHOLD = 0.10` — see
+[docs/governance-policy.md](governance-policy.md)). Blocked requests are
+excluded from every statistic below, the same convention used above.
 
 | Source | Before (tokens) | After (tokens) | Reduction |
 |---|---:|---:|---:|
-| System prompt | 24,215 | 13,340 | 44.91% |
-| Context | 27,528 | 13,752 | 50.04% |
-| Chat history | 21,315 | 4,785 | 77.55% |
-| User message | 4,474 | 4,469 | 0.11% |
+| System prompt | 23,881 | 13,156 | 44.91% |
+| Context | 27,154 | 13,574 | 50.01% |
+| Chat history | 21,021 | 4,719 | 77.55% |
+| User message | 4,452 | 4,447 | 0.11% |
 
 | Measure | Result |
 |---|---:|
-| Eligible requests | 145 / 150 |
-| Aggregate reduction | **53.12%** |
-| Mean per-request reduction | 53.49% |
+| Eligible requests | 143 / 150 |
+| Aggregate reduction | **53.08%** |
+| Mean per-request reduction | 53.46% |
 | Median per-request reduction | 54.85% |
-| Estimated cost (before → after) | $0.011630 → $0.005452 |
-| Estimated cost saved | $0.006178 |
+| Estimated cost (before → after) | $0.011476 → $0.005384 |
+| Estimated cost saved | $0.006092 |
 | Target (30–50%) | **above target** |
 
-**The 30–50% target is met here** (53.12%, slightly above the top of the
+**The 30–50% target is met here** (53.08%, slightly above the top of the
 range) — confirming the hypothesis above: the user message alone was never
 where the savings would come from. System prompt, context, and especially
 chat history (77.55%) carry nearly all of the reduction. The user message's
@@ -306,7 +306,7 @@ kept to 1), not a universal result.
 
 The user message is the only component whose text is rewritten rather than
 trimmed or swapped wholesale; it reuses the exact task-body lexical
-equivalence check defined above, scored for every eligible request. **0 of 145 eligible
+equivalence check defined above, scored for every eligible request. **0 of 143 eligible
 requests failed this check.** The system prompt, context, and history are
 trimmed or swapped between two fixed, pre-authored versions — their "meaning
 preservation" is by construction (the tightened system prompt and the kept

@@ -114,7 +114,7 @@ class OutcomeTests(PipelineTestCase):
         self.assertEqual(result.status_code, 200)
         self.assertEqual(body.status, 'completed')
         self.assertEqual(body.request_id, 'req-safe')
-        self.assertEqual(body.policy_version, 'label-policy-v1')
+        self.assertEqual(body.policy_version, 'label-risk-policy-v1')
         self.assertTrue(body.response.startswith('[simulated response'))
         self.assertEqual((body.governance.label, body.governance.action), ('safe', 'pass'))
         self.assertEqual((body.cache.status, body.cache.store), ('miss', 'stored'))

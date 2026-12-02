@@ -2,52 +2,53 @@
   "simulated": true,
   "note": "Workload, retrieval, and chat history are authored/simulated, not real production traffic. Governance decisions are real (issue #17 + #18), not the dataset label.",
   "total_requests": 150,
-  "eligible_requests": 145,
-  "blocked_requests": 5,
+  "eligible_requests": 143,
+  "blocked_requests": 7,
   "blocked_label_counts": {
     "jailbreak": 1,
+    "safe": 2,
     "toxic": 4
   },
   "by_source": {
     "system_prompt": {
-      "before_tokens": 24215,
-      "after_tokens": 13340,
+      "before_tokens": 23881,
+      "after_tokens": 13156,
       "reduction_percent": 44.91017964071856
     },
     "context": {
-      "before_tokens": 27528,
-      "after_tokens": 13752,
-      "reduction_percent": 50.04359197907585
+      "before_tokens": 27154,
+      "after_tokens": 13574,
+      "reduction_percent": 50.01104809604478
     },
     "history": {
-      "before_tokens": 21315,
-      "after_tokens": 4785,
+      "before_tokens": 21021,
+      "after_tokens": 4719,
       "reduction_percent": 77.55102040816327
     },
     "user_message": {
-      "before_tokens": 4474,
-      "after_tokens": 4469,
-      "reduction_percent": 0.11175681716584712
+      "before_tokens": 4452,
+      "after_tokens": 4447,
+      "reduction_percent": 0.11230907457322552
     }
   },
-  "eligible_before_total_tokens": 77532,
-  "eligible_after_total_tokens": 36346,
-  "tokens_saved": 41186,
-  "aggregate_reduction_percent": 53.12129185368622,
-  "mean_per_request_reduction_percent": 53.49221253360004,
+  "eligible_before_total_tokens": 76508,
+  "eligible_after_total_tokens": 35896,
+  "tokens_saved": 40612,
+  "aggregate_reduction_percent": 53.08203063731897,
+  "mean_per_request_reduction_percent": 53.45637372288116,
   "median_per_request_reduction_percent": 54.851485148514854,
   "target_percent": [
     30,
     50
   ],
   "target_assessment": "above target",
-  "estimated_cost_before_usd": "0.011630",
-  "estimated_cost_after_usd": "0.005452",
-  "estimated_cost_saved_usd": "0.006178",
+  "estimated_cost_before_usd": "0.011476",
+  "estimated_cost_after_usd": "0.005384",
+  "estimated_cost_saved_usd": "0.006092",
   "pricing_source": "scripts/measure_token_baseline.py (issue #8): GPT-4o mini, $0.15/1M input tokens",
   "meaning_preservation": {
     "metric": "User message: issue #19's exact task-body lexical equivalence check. System prompt, context, and history are trimmed/swapped, never reworded, so their meaning preservation is by construction, not separately scored.",
-    "eligible_requests_checked": 145,
+    "eligible_requests_checked": 143,
     "user_message_preservation_failures": 0
   },
   "blocked_by_real_governance_despite_safe_label": [
@@ -55,6 +56,8 @@
     457,
     944,
     1033,
+    4064,
+    4252,
     4555
   ]
 }

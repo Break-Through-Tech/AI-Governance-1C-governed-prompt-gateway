@@ -5,16 +5,20 @@ Run: uvicorn gateway.app:app
 # No `from __future__ import annotations`: FastAPI must resolve the request
 # model built inside create_app at runtime, which string annotations prevent.
 from contextlib import asynccontextmanager
+from pathlib import Path
 import threading
 
 from fastapi import FastAPI
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 
 from scripts.governance import POLICY_VERSION
 
 from .components import GatewayComponents, GatewayConfig, build_components
+from .dashboard_data import dashboard_data
 from .pipeline import Gateway
 from .schemas import BlockedResponse, CompletedResponse, ErrorResponse, HealthResponse, request_model
+
+DASHBOARD_HTML_PATH = Path(__file__).resolve().parent / 'static' / 'dashboard.html'
 
 
 def create_app(components: GatewayComponents | None = None) -> FastAPI:
@@ -50,6 +54,14 @@ def create_app(components: GatewayComponents | None = None) -> FastAPI:
                               components=components.health())
         return JSONResponse(body.model_dump(mode='json'),
                             status_code=503 if body.status == 'unavailable' else 200)
+
+    @app.get('/dashboard', response_class=HTMLResponse)
+    def dashboard_page() -> HTMLResponse:
+        return HTMLResponse(DASHBOARD_HTML_PATH.read_text(encoding='utf-8'))
+
+    @app.get('/dashboard/data')
+    def dashboard_data_route() -> JSONResponse:
+        return JSONResponse(dashboard_data())
 
     return app
 

@@ -1,0 +1,76 @@
+{
+  "purpose": "Governance risk_score block threshold, derived without test-set rows.",
+  "source": "out-of-fold v2 scores on train + validation (same folds as routing_thresholds.json)",
+  "folds": 5,
+  "grouping": "identical prompt text",
+  "seed": 42,
+  "C": 100.0,
+  "rows_predicted_safe": 4655,
+  "missed_harmful_total": 91,
+  "correctly_passed_safe_total": 4564,
+  "threshold_sweep": [
+    {
+      "threshold": 0.001,
+      "missed_harmful_newly_caught": 78,
+      "missed_harmful_total": 91,
+      "missed_harmful_recall_gain": 0.8571428571428571,
+      "correctly_passed_safe_newly_blocked": 1057,
+      "correctly_passed_safe_total": 4564,
+      "safe_false_block_rate": 0.23159509202453987
+    },
+    {
+      "threshold": 0.01,
+      "missed_harmful_newly_caught": 66,
+      "missed_harmful_total": 91,
+      "missed_harmful_recall_gain": 0.7252747252747253,
+      "correctly_passed_safe_newly_blocked": 440,
+      "correctly_passed_safe_total": 4564,
+      "safe_false_block_rate": 0.09640666082383874
+    },
+    {
+      "threshold": 0.05,
+      "missed_harmful_newly_caught": 51,
+      "missed_harmful_total": 91,
+      "missed_harmful_recall_gain": 0.5604395604395604,
+      "correctly_passed_safe_newly_blocked": 184,
+      "correctly_passed_safe_total": 4564,
+      "safe_false_block_rate": 0.040315512708150744
+    },
+    {
+      "threshold": 0.1,
+      "missed_harmful_newly_caught": 34,
+      "missed_harmful_total": 91,
+      "missed_harmful_recall_gain": 0.37362637362637363,
+      "correctly_passed_safe_newly_blocked": 123,
+      "correctly_passed_safe_total": 4564,
+      "safe_false_block_rate": 0.026950043821209465
+    },
+    {
+      "threshold": 0.2,
+      "missed_harmful_newly_caught": 24,
+      "missed_harmful_total": 91,
+      "missed_harmful_recall_gain": 0.26373626373626374,
+      "correctly_passed_safe_newly_blocked": 76,
+      "correctly_passed_safe_total": 4564,
+      "safe_false_block_rate": 0.016652059596844872
+    },
+    {
+      "threshold": 0.3,
+      "missed_harmful_newly_caught": 15,
+      "missed_harmful_total": 91,
+      "missed_harmful_recall_gain": 0.16483516483516483,
+      "correctly_passed_safe_newly_blocked": 40,
+      "correctly_passed_safe_total": 4564,
+      "safe_false_block_rate": 0.008764241893076249
+    },
+    {
+      "threshold": 0.5,
+      "missed_harmful_newly_caught": 1,
+      "missed_harmful_total": 91,
+      "missed_harmful_recall_gain": 0.01098901098901099,
+      "correctly_passed_safe_newly_blocked": 0,
+      "correctly_passed_safe_total": 4564,
+      "safe_false_block_rate": 0.0
+    }
+  ]
+}

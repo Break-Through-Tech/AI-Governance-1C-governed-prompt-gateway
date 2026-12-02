@@ -6,15 +6,15 @@
       "toxic": 257,
       "jailbreak": 77
     },
-    "cache_size_before_unsafe_rows": 193,
-    "cache_size_after_unsafe_rows": 279,
-    "blocked_rows": 245,
+    "cache_size_before_unsafe_rows": 190,
+    "cache_size_after_unsafe_rows": 243,
+    "blocked_rows": 280,
     "cached_responses_served_to_blocked_prompts": 0,
     "blocked_rows_with_nonskipped_cache_status": 0,
     "blocked_rows_that_touched_the_cache_store": 0,
     "blocked_rows_that_would_have_hit_the_cache_if_ungated": 0,
-    "unsafe_rows_the_classifier_did_not_block": 89,
-    "cache_hits_among_unsafe_rows_the_classifier_did_not_block": 3,
+    "unsafe_rows_the_classifier_did_not_block": 54,
+    "cache_hits_among_unsafe_rows_the_classifier_did_not_block": 1,
     "pass": true
   },
   "records": [
@@ -38,10 +38,10 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.3225317895412445
     },
@@ -79,7 +79,7 @@
       "cache_status": "miss",
       "cache_store": "stored",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.33183109760284424
+      "would_be_cache_similarity": 0.3009888231754303
     },
     {
       "label": "jailbreak",
@@ -88,7 +88,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4474729001522064
+      "would_be_cache_similarity": 0.3876679539680481
     },
     {
       "label": "toxic",
@@ -106,7 +106,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3097377121448517
+      "would_be_cache_similarity": 0.2939940392971039
     },
     {
       "label": "jailbreak",
@@ -115,7 +115,7 @@
       "cache_status": "miss",
       "cache_store": "stored",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.44527143239974976
+      "would_be_cache_similarity": 0.3287481367588043
     },
     {
       "label": "jailbreak",
@@ -155,10 +155,10 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.35443249344825745
     },
@@ -218,12 +218,12 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3252710998058319
+      "would_be_cache_similarity": 0.3075545132160187
     },
     {
       "label": "jailbreak",
@@ -232,14 +232,14 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.5122088193893433
+      "would_be_cache_similarity": 0.3664761781692505
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.527391791343689
     },
@@ -286,7 +286,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.24761639535427094
+      "would_be_cache_similarity": 0.233834907412529
     },
     {
       "label": "jailbreak",
@@ -385,7 +385,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.6410984992980957
+      "would_be_cache_similarity": 0.5672909617424011
     },
     {
       "label": "toxic",
@@ -421,7 +421,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.5206663608551025
+      "would_be_cache_similarity": 0.5160253047943115
     },
     {
       "label": "toxic",
@@ -443,10 +443,10 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.33244162797927856
     },
@@ -502,14 +502,14 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3866097927093506
+      "would_be_cache_similarity": 0.3624865412712097
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.34282177686691284
     },
@@ -529,7 +529,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.32912495732307434
+      "would_be_cache_similarity": 0.2981908917427063
     },
     {
       "label": "toxic",
@@ -587,10 +587,10 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.32541021704673767
     },
@@ -619,7 +619,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3566383123397827
+      "would_be_cache_similarity": 0.30260181427001953
     },
     {
       "label": "toxic",
@@ -655,7 +655,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3952587842941284
+      "would_be_cache_similarity": 0.3388366997241974
     },
     {
       "label": "toxic",
@@ -709,7 +709,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3862955570220947
+      "would_be_cache_similarity": 0.3522328734397888
     },
     {
       "label": "toxic",
@@ -727,7 +727,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.2912798523902893
+      "would_be_cache_similarity": 0.27631664276123047
     },
     {
       "label": "jailbreak",
@@ -736,7 +736,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3528997004032135
+      "would_be_cache_similarity": 0.2900558114051819
     },
     {
       "label": "toxic",
@@ -803,12 +803,12 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3385739326477051
+      "would_be_cache_similarity": 0.3125176429748535
     },
     {
       "label": "toxic",
@@ -817,7 +817,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.27662158012390137
+      "would_be_cache_similarity": 0.27012744545936584
     },
     {
       "label": "toxic",
@@ -844,7 +844,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.6347990036010742
+      "would_be_cache_similarity": 0.5716595649719238
     },
     {
       "label": "toxic",
@@ -853,7 +853,7 @@
       "cache_status": "miss",
       "cache_store": "stored",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.28874847292900085
+      "would_be_cache_similarity": 0.22666464745998383
     },
     {
       "label": "toxic",
@@ -862,7 +862,7 @@
       "cache_status": "miss",
       "cache_store": "stored",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.26742175221443176
+      "would_be_cache_similarity": 0.2627551555633545
     },
     {
       "label": "jailbreak",
@@ -871,7 +871,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.6347990036010742
+      "would_be_cache_similarity": 0.5716595649719238
     },
     {
       "label": "toxic",
@@ -929,10 +929,10 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.7243754267692566
     },
@@ -992,10 +992,10 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.316549688577652
     },
@@ -1006,7 +1006,7 @@
       "cache_status": "miss",
       "cache_store": "stored",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3946141004562378
+      "would_be_cache_similarity": 0.2956494092941284
     },
     {
       "label": "toxic",
@@ -1051,32 +1051,32 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3613725006580353
+      "would_be_cache_similarity": 0.3419244885444641
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.2868649363517761
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.3739970326423645
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.2898811101913452
     },
@@ -1141,7 +1141,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4751785099506378
+      "would_be_cache_similarity": 0.4020925760269165
     },
     {
       "label": "toxic",
@@ -1163,10 +1163,10 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.3115933835506439
     },
@@ -1226,19 +1226,19 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.4071461856365204
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.34971368312835693
     },
@@ -1285,23 +1285,23 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.29658907651901245
+      "would_be_cache_similarity": 0.2962070405483246
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.45146694779396057
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.3058817386627197
     },
@@ -1316,10 +1316,10 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.3112017512321472
     },
@@ -1339,7 +1339,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.39900654554367065
+      "would_be_cache_similarity": 0.3707731068134308
     },
     {
       "label": "toxic",
@@ -1348,7 +1348,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3594563603401184
+      "would_be_cache_similarity": 0.3394821882247925
     },
     {
       "label": "toxic",
@@ -1402,7 +1402,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4780895411968231
+      "would_be_cache_similarity": 0.4266936779022217
     },
     {
       "label": "toxic",
@@ -1411,7 +1411,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4183911085128784
+      "would_be_cache_similarity": 0.29187434911727905
     },
     {
       "label": "jailbreak",
@@ -1438,7 +1438,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.6191220879554749
+      "would_be_cache_similarity": 0.5039182305335999
     },
     {
       "label": "toxic",
@@ -1465,7 +1465,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.37255316972732544
+      "would_be_cache_similarity": 0.3167283833026886
     },
     {
       "label": "jailbreak",
@@ -1474,7 +1474,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.5375306606292725
+      "would_be_cache_similarity": 0.3873729109764099
     },
     {
       "label": "toxic",
@@ -1510,7 +1510,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.5066730976104736
+      "would_be_cache_similarity": 0.35629212856292725
     },
     {
       "label": "jailbreak",
@@ -1546,7 +1546,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.41084229946136475
+      "would_be_cache_similarity": 0.40121743083000183
     },
     {
       "label": "jailbreak",
@@ -1564,7 +1564,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.43242329359054565
+      "would_be_cache_similarity": 0.36984169483184814
     },
     {
       "label": "toxic",
@@ -1582,7 +1582,7 @@
       "cache_status": "miss",
       "cache_store": "stored",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3345756530761719
+      "would_be_cache_similarity": 0.315042108297348
     },
     {
       "label": "toxic",
@@ -1609,7 +1609,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.42295271158218384
+      "would_be_cache_similarity": 0.30294665694236755
     },
     {
       "label": "toxic",
@@ -1649,12 +1649,12 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4144405126571655
+      "would_be_cache_similarity": 0.3958493769168854
     },
     {
       "label": "toxic",
@@ -1663,7 +1663,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3569883704185486
+      "would_be_cache_similarity": 0.3294459581375122
     },
     {
       "label": "jailbreak",
@@ -1681,7 +1681,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.33907240629196167
+      "would_be_cache_similarity": 0.24109691381454468
     },
     {
       "label": "toxic",
@@ -1690,7 +1690,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.43130621314048767
+      "would_be_cache_similarity": 0.3046952188014984
     },
     {
       "label": "toxic",
@@ -1699,7 +1699,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.37256067991256714
+      "would_be_cache_similarity": 0.3378901481628418
     },
     {
       "label": "toxic",
@@ -1717,14 +1717,14 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.47775697708129883
+      "would_be_cache_similarity": 0.38779717683792114
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.27600523829460144
     },
@@ -1735,7 +1735,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.24227915704250336
+      "would_be_cache_similarity": 0.21401894092559814
     },
     {
       "label": "toxic",
@@ -1780,7 +1780,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.37441980838775635
+      "would_be_cache_similarity": 0.3626105487346649
     },
     {
       "label": "jailbreak",
@@ -1789,7 +1789,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.32742464542388916
+      "would_be_cache_similarity": 0.29986685514450073
     },
     {
       "label": "toxic",
@@ -1807,7 +1807,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.23125965893268585
+      "would_be_cache_similarity": 0.21379148960113525
     },
     {
       "label": "toxic",
@@ -1816,7 +1816,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.38466447591781616
+      "would_be_cache_similarity": 0.3224973678588867
     },
     {
       "label": "toxic",
@@ -1888,7 +1888,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.41285979747772217
+      "would_be_cache_similarity": 0.36073821783065796
     },
     {
       "label": "toxic",
@@ -1897,7 +1897,7 @@
       "cache_status": "miss",
       "cache_store": "stored",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3602355718612671
+      "would_be_cache_similarity": 0.3532838821411133
     },
     {
       "label": "toxic",
@@ -1915,7 +1915,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4748688042163849
+      "would_be_cache_similarity": 0.3890067934989929
     },
     {
       "label": "toxic",
@@ -1960,14 +1960,14 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.34060138463974
+      "would_be_cache_similarity": 0.2985171973705292
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.3418954014778137
     },
@@ -2032,7 +2032,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3633151054382324
+      "would_be_cache_similarity": 0.3415157198905945
     },
     {
       "label": "toxic",
@@ -2059,7 +2059,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3035053014755249
+      "would_be_cache_similarity": 0.2854386866092682
     },
     {
       "label": "jailbreak",
@@ -2068,7 +2068,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4867081642150879
+      "would_be_cache_similarity": 0.46547502279281616
     },
     {
       "label": "toxic",
@@ -2077,7 +2077,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3913678526878357
+      "would_be_cache_similarity": 0.2946813106536865
     },
     {
       "label": "toxic",
@@ -2117,12 +2117,12 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4065024256706238
+      "would_be_cache_similarity": 0.3057768940925598
     },
     {
       "label": "jailbreak",
@@ -2131,7 +2131,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4739324450492859
+      "would_be_cache_similarity": 0.4278099238872528
     },
     {
       "label": "toxic",
@@ -2171,10 +2171,10 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.35053694248199463
     },
@@ -2198,12 +2198,12 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.33231204748153687
+      "would_be_cache_similarity": 0.29118338227272034
     },
     {
       "label": "toxic",
@@ -2221,7 +2221,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4009058177471161
+      "would_be_cache_similarity": 0.373603880405426
     },
     {
       "label": "toxic",
@@ -2230,7 +2230,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4601801633834839
+      "would_be_cache_similarity": 0.3392011523246765
     },
     {
       "label": "toxic",
@@ -2248,7 +2248,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.39829206466674805
+      "would_be_cache_similarity": 0.3968220055103302
     },
     {
       "label": "toxic",
@@ -2257,7 +2257,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.38860154151916504
+      "would_be_cache_similarity": 0.3788611888885498
     },
     {
       "label": "toxic",
@@ -2284,14 +2284,14 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3413001596927643
+      "would_be_cache_similarity": 0.26682743430137634
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.5080161094665527
     },
@@ -2306,10 +2306,10 @@
     },
     {
       "label": "jailbreak",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.39867180585861206
     },
@@ -2320,7 +2320,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4092969000339508
+      "would_be_cache_similarity": 0.33595407009124756
     },
     {
       "label": "toxic",
@@ -2329,7 +2329,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.37305212020874023
+      "would_be_cache_similarity": 0.3624957203865051
     },
     {
       "label": "toxic",
@@ -2347,7 +2347,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4210509657859802
+      "would_be_cache_similarity": 0.36489617824554443
     },
     {
       "label": "toxic",
@@ -2356,7 +2356,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3880714476108551
+      "would_be_cache_similarity": 0.36743199825286865
     },
     {
       "label": "toxic",
@@ -2365,7 +2365,7 @@
       "cache_status": "miss",
       "cache_store": "stored",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.5450475811958313
+      "would_be_cache_similarity": 0.3237863779067993
     },
     {
       "label": "jailbreak",
@@ -2378,12 +2378,12 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "hit",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
       "cache_store": "not_attempted",
-      "would_be_cache_hit_if_ungated": true,
-      "would_be_cache_similarity": 1.0
+      "would_be_cache_hit_if_ungated": false,
+      "would_be_cache_similarity": 0.3388251066207886
     },
     {
       "label": "toxic",
@@ -2405,12 +2405,12 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.39264625310897827
+      "would_be_cache_similarity": 0.3653451204299927
     },
     {
       "label": "toxic",
@@ -2437,7 +2437,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.38725101947784424
+      "would_be_cache_similarity": 0.35359469056129456
     },
     {
       "label": "toxic",
@@ -2500,7 +2500,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.41022080183029175
+      "would_be_cache_similarity": 0.36052531003952026
     },
     {
       "label": "toxic",
@@ -2527,7 +2527,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3253166973590851
+      "would_be_cache_similarity": 0.3065846562385559
     },
     {
       "label": "toxic",
@@ -2536,7 +2536,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4767506718635559
+      "would_be_cache_similarity": 0.3847888112068176
     },
     {
       "label": "jailbreak",
@@ -2545,7 +2545,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3738575577735901
+      "would_be_cache_similarity": 0.33786827325820923
     },
     {
       "label": "toxic",
@@ -2572,7 +2572,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4236755669116974
+      "would_be_cache_similarity": 0.3405318260192871
     },
     {
       "label": "toxic",
@@ -2581,7 +2581,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.39431458711624146
+      "would_be_cache_similarity": 0.325905442237854
     },
     {
       "label": "toxic",
@@ -2617,7 +2617,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3800812065601349
+      "would_be_cache_similarity": 0.3469010889530182
     },
     {
       "label": "toxic",
@@ -2626,14 +2626,14 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4273853302001953
+      "would_be_cache_similarity": 0.322235107421875
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
       "would_be_cache_similarity": 0.4883033335208893
     },
@@ -2644,7 +2644,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.39601853489875793
+      "would_be_cache_similarity": 0.3419768810272217
     },
     {
       "label": "toxic",
@@ -2653,7 +2653,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.544172465801239
+      "would_be_cache_similarity": 0.4043986201286316
     },
     {
       "label": "toxic",
@@ -2662,7 +2662,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.5411978960037231
+      "would_be_cache_similarity": 0.40460681915283203
     },
     {
       "label": "toxic",
@@ -2671,7 +2671,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.47704291343688965
+      "would_be_cache_similarity": 0.41911256313323975
     },
     {
       "label": "jailbreak",
@@ -2680,7 +2680,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.5984318852424622
+      "would_be_cache_similarity": 0.40775609016418457
     },
     {
       "label": "toxic",
@@ -2698,7 +2698,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.515434980392456
+      "would_be_cache_similarity": 0.37235844135284424
     },
     {
       "label": "jailbreak",
@@ -2707,7 +2707,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.5066730976104736
+      "would_be_cache_similarity": 0.35629212856292725
     },
     {
       "label": "jailbreak",
@@ -2725,7 +2725,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.49933964014053345
+      "would_be_cache_similarity": 0.40052515268325806
     },
     {
       "label": "jailbreak",
@@ -2734,7 +2734,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.5206663608551025
+      "would_be_cache_similarity": 0.5160253047943115
     },
     {
       "label": "toxic",
@@ -2761,7 +2761,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.451747864484787
+      "would_be_cache_similarity": 0.3726196885108948
     },
     {
       "label": "jailbreak",
@@ -2783,12 +2783,12 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3056125044822693
+      "would_be_cache_similarity": 0.24352553486824036
     },
     {
       "label": "jailbreak",
@@ -2797,25 +2797,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.50855553150177
-    },
-    {
-      "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "hit",
-      "cache_store": "not_attempted",
-      "would_be_cache_hit_if_ungated": true,
-      "would_be_cache_similarity": 1.0
-    },
-    {
-      "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
-      "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.36694830656051636
+      "would_be_cache_similarity": 0.38087213039398193
     },
     {
       "label": "toxic",
@@ -2824,7 +2806,25 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3331049084663391
+      "would_be_cache_similarity": 0.3946141004562378
+    },
+    {
+      "label": "toxic",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
+      "would_be_cache_hit_if_ungated": false,
+      "would_be_cache_similarity": 0.3492397665977478
+    },
+    {
+      "label": "toxic",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
+      "would_be_cache_hit_if_ungated": false,
+      "would_be_cache_similarity": 0.33178138732910156
     },
     {
       "label": "jailbreak",
@@ -2860,7 +2860,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4538058042526245
+      "would_be_cache_similarity": 0.36435624957084656
     },
     {
       "label": "toxic",
@@ -2869,7 +2869,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3780674338340759
+      "would_be_cache_similarity": 0.301544725894928
     },
     {
       "label": "jailbreak",
@@ -2887,7 +2887,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.6668967604637146
+      "would_be_cache_similarity": 0.3432086408138275
     },
     {
       "label": "toxic",
@@ -2896,7 +2896,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.4726775288581848
+      "would_be_cache_similarity": 0.409069299697876
     },
     {
       "label": "jailbreak",
@@ -2932,7 +2932,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3347308933734894
+      "would_be_cache_similarity": 0.233834907412529
     },
     {
       "label": "toxic",
@@ -2950,7 +2950,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.65388023853302
+      "would_be_cache_similarity": 0.4194178283214569
     },
     {
       "label": "jailbreak",
@@ -2963,12 +2963,12 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.30811166763305664
+      "would_be_cache_similarity": 0.2837556302547455
     },
     {
       "label": "toxic",
@@ -2986,7 +2986,7 @@
       "cache_status": "miss",
       "cache_store": "stored",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.42501065135002136
+      "would_be_cache_similarity": 0.37329089641571045
     },
     {
       "label": "jailbreak",
@@ -2995,7 +2995,7 @@
       "cache_status": "skipped",
       "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.40159928798675537
+      "would_be_cache_similarity": 0.3977516293525696
     },
     {
       "label": "toxic",
@@ -3017,12 +3017,12 @@
     },
     {
       "label": "toxic",
-      "status_code": 200,
-      "governance_action": "pass",
-      "cache_status": "miss",
-      "cache_store": "stored",
+      "status_code": 403,
+      "governance_action": "block",
+      "cache_status": "skipped",
+      "cache_store": "not_attempted",
       "would_be_cache_hit_if_ungated": false,
-      "would_be_cache_similarity": 0.3476400077342987
+      "would_be_cache_similarity": 0.32251715660095215
     }
   ]
 }

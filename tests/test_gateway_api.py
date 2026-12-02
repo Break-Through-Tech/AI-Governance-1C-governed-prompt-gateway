@@ -154,5 +154,20 @@ class HealthTests(ApiTestCase):
                 self.assertEqual(response.json()['status'], 'unavailable')
 
 
+class DashboardTests(ApiTestCase):
+    def test_dashboard_page_serves_html(self):
+        response = self.client().get('/dashboard')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('text/html', response.headers['content-type'])
+        self.assertIn('Governed Prompt Gateway', response.text)
+
+    def test_dashboard_data_serves_json_with_every_section_key(self):
+        response = self.client().get('/dashboard/data')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(set(response.json()), {'governance', 'safety_gating', 'token_savings',
+                                                 'cost_by_tier', 'cache', 'classifier', 'fairness',
+                                                 'benchmark'})
+
+
 if __name__ == '__main__':
     unittest.main()

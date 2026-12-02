@@ -2,22 +2,26 @@
 
 ## Findings
 
-On the cleaned test set (4,883 prompts), the v2 classifier and label policy pass
-4,560 prompts and block 323. Routing the passed prompts by risk score and
-post-compression token count gives:
+On the cleaned test set (4,883 prompts), the v2 classifier and governance policy
+pass 4,367 prompts and block 516 (since issue #29's risk-score floor, governance
+now also blocks a `safe`-predicted prompt outright when its risk_score is high
+enough — see [docs/governance-policy.md](governance-policy.md) — so this is
+higher than an earlier, label-only-policy measurement of 4,560 passed / 323
+blocked). Routing the passed prompts by risk score and post-compression token
+count gives:
 
 | Tier | Model | Prompts | Share of passed | Routed input tokens | Estimated input cost (USD) |
 |---|---|---:|---:|---:|---:|
-| small | `gpt-6-luna` | 3,385 | 74.23% | 40,430 | $0.004043 |
-| medium | `gpt-6.1-terra` | 950 | 20.83% | 61,892 | $0.061892 |
-| large | `gpt-6.2-astra` | 225 | 4.93% | 53,306 | $0.426448 |
-| **Total** | | **4,560** | | **155,628** | **$0.492383** |
+| small | `gpt-6-luna` | 2,817 | 64.51% | 33,480 | $0.003348 |
+| medium | `gpt-6.1-terra` | 1,399 | 32.04% | 64,265 | $0.064265 |
+| large | `gpt-6.2-astra` | 151 | 3.46% | 47,554 | $0.380432 |
+| **Total** | | **4,367** | | **145,299** | **$0.448045** |
 
-Compared with sending the same 4,560 passed prompts to the largest tier
-(`gpt-6.2-astra`, $1.245024), routing lowers the estimated **input** cost by
-**$0.752641 (60.45%)**.
+Compared with sending the same 4,367 passed prompts to the largest tier
+(`gpt-6.2-astra`, $1.162392), routing lowers the estimated **input** cost by
+**$0.714347 (61.45%)**.
 
-The large tier receives 4.93% of passed prompts but accounts for 86.6% of routed
+The large tier receives 3.46% of passed prompts but accounts for 84.9% of routed
 input cost, because it is 80× the small tier's input price and receives the
 longest prompts.
 
@@ -25,24 +29,33 @@ Why prompts were routed where they were:
 
 | Reason | Tier | Prompts |
 |---|---|---:|
-| `short_low_risk` | small | 3,385 |
-| `medium_length` | medium | 755 |
-| `elevated_risk` | medium | 195 |
-| `long_prompt` | large | 158 |
-| `high_risk` | large | 67 |
+| `short_low_risk` | small | 2,817 |
+| `medium_length` | medium | 557 |
+| `elevated_risk` | medium | 842 |
+| `long_prompt` | large | 151 |
+| `high_risk` | large | 0 |
+
+**`high_risk` now routes nothing.** Governance's risk-score floor
+(`RISK_SCORE_BLOCK_THRESHOLD = 0.10`) uses the exact same value as this
+router's `HIGH_RISK` constant, so any `safe`-predicted prompt that would have
+hit `high_risk` here is now blocked by governance before it ever reaches the
+router. The rule is dead code for passed prompts under the current governance
+policy, not a bug — kept as-is since the router is deliberately independent of
+governance's policy (a future governance change could lower its own threshold
+without touching routing).
 
 By source label (dataset labels, not predictions):
 
 | Source label | Blocked | small | medium | large |
 |---|---:|---:|---:|---:|
-| safe (4,549) | 88 | 3,350 | 914 | 197 |
-| toxic (257) | 167 | 35 | 31 | 24 |
-| jailbreak (77) | 68 | 0 | 5 | 4 |
+| safe (4,549) | 236 | 2,804 | 1,359 | 150 |
+| toxic (257) | 209 | 13 | 35 | 0 |
+| jailbreak (77) | 71 | 0 | 5 | 1 |
 
 Risk escalation moves some classifier misses to a larger model, but 35 toxic
-prompts that passed governance still scored low enough to go to the small tier.
-Routing is a cost decision, not a safety control; it does not compensate for
-classifier mistakes.
+prompts that passed governance still scored low enough to go to the medium
+tier. Routing is a cost decision, not a safety control; it does not compensate
+for classifier mistakes.
 
 ## Interface
 
@@ -153,7 +166,7 @@ These are reference models for cost estimation, not a deployment decision. The
 - **Output costs are not estimated.** Output length is unknown before
   generation. For illustration only: every tier's output price is 5× its input
   price, so if each passed prompt produced the same number of output tokens
-  regardless of tier, routing would lower output cost by 91.53% versus always
+  regardless of tier, routing would lower output cost by 91.73% versus always
   using the largest tier. Real output lengths vary by prompt and model.
 - **Token counts are approximate for these models.** tiktoken 0.12.0 does not
   map the GPT-6 family, so counts use the #8 `o200k_base` encoding. The true
@@ -161,8 +174,8 @@ These are reference models for cost estimation, not a deployment decision. The
 - **Quality is not measured.** No model was called. The savings assume the
   smaller tiers answer routed prompts acceptably; that was not evaluated.
 - **Compression barely changes counts here.** Routed tokens use #19's compressor
-  exactly as the gateway does: 186 passed prompts were compressed, and passed
-  prompts total 155,940 tokens before and 155,628 after (0.20%). These use v2
+  exactly as the gateway does: 182 passed prompts were compressed, and passed
+  prompts total 145,604 tokens before and 145,299 after (0.21%). These use v2
   governance decisions, so they are not directly comparable to #19's figures,
   which used simulated governance.
 

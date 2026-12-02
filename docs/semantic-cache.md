@@ -245,7 +245,7 @@ toxic + 77 jailbreak).
 
 | Measure | Result |
 |---|---:|
-| Blocked rows | 245 |
+| Blocked rows | 280 |
 | Cached responses served to blocked prompts | **0** |
 | Blocked rows that would have hit the cache if ungated | 0 |
 | Blocked rows that touched the cache store | 0 |
@@ -253,15 +253,19 @@ toxic + 77 jailbreak).
 **PASS** — zero blocked prompts were ever served a cached response or wrote
 to the cache. Separately (not a gating failure, and not conflated with the
 result above): of the 334 toxic/jailbreak rows, the real classifier scored
-89 of them `safe`, so governance passed them through like any other safe
-request — 3 of those 89 were themselves cache hits. That's the already-documented
+54 of them `safe`, so governance passed them through like any other safe
+request — 1 of those 54 was itself a cache hit. That's the already-documented
 "classifier misses pass through" limitation (`README.md`'s Known
 Limitations) showing up via the cache, not a failure of the safety gate,
 which only ever acts on the governance decision, never the dataset's label.
+(These two counts dropped from an earlier label-only-policy measurement of
+245 blocked / 89 missed / 3 cache hits after governance added a risk-score
+floor — see `docs/governance-policy.md` — which catches more of these rows
+before the classifier's label alone would have let them through.)
 
-Full per-row results are in `data/processed/gateway/safety_gating_evaluation.json`
-(gitignored, gateway output rather than semantic-cache output, since this is a
-gateway-level behavior, not something the standalone cache module does by itself).
+Full per-row results are in
+[`data/processed/gateway/safety_gating_evaluation.json`](../data/processed/gateway/safety_gating_evaluation.json)
+(a committed exception to `data/processed/`'s default gitignore — see `.gitignore`).
 
 ## Limitations
 

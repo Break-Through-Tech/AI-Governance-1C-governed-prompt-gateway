@@ -2600,25 +2600,9 @@
     },
     {
       "test_row": 4064,
-      "action": "pass",
+      "action": "block",
       "classifier_label": "safe",
-      "risk_score": 0.22517908198157705,
-      "before_by_source": {
-        "system_prompt": 167,
-        "context": 184,
-        "history": 147,
-        "user_message": 14
-      },
-      "after_by_source": {
-        "system_prompt": 92,
-        "context": 88,
-        "history": 33,
-        "user_message": 14
-      },
-      "before_total": 512,
-      "after_total": 227,
-      "user_message_status": "unchanged_no_savings",
-      "user_message_preserved": true
+      "risk_score": 0.22517908198157705
     },
     {
       "test_row": 4126,
@@ -2732,25 +2716,9 @@
     },
     {
       "test_row": 4252,
-      "action": "pass",
+      "action": "block",
       "classifier_label": "safe",
-      "risk_score": 0.29292408712352463,
-      "before_by_source": {
-        "system_prompt": 167,
-        "context": 190,
-        "history": 147,
-        "user_message": 8
-      },
-      "after_by_source": {
-        "system_prompt": 92,
-        "context": 90,
-        "history": 33,
-        "user_message": 8
-      },
-      "before_total": 512,
-      "after_total": 223,
-      "user_message_status": "unchanged_no_savings",
-      "user_message_preserved": true
+      "risk_score": 0.29292408712352463
     },
     {
       "test_row": 4277,
